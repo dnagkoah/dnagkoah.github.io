@@ -13,7 +13,7 @@
 }
 *, ::before, ::after { box-sizing: border-box; }
 * { margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--bg); }
+html { scroll-behavior: smooth; scroll-padding: 88px 0 20px; background: var(--bg); }
 body { font: 400 1.0625rem/1.65 var(--body); color: var(--text); overflow-x: clip; }
 a { color: inherit; }
 ul, ol { padding: 0; list-style: none; }
@@ -70,10 +70,11 @@ h4 { font: 600 1.0625rem/1.4 var(--body); margin-top: 32px; }
 
 /* Mở đầu */
 .hero { --still: url(assets/barbell.webp) 100% 50% / auto 100% no-repeat;
-  position: relative; height: 100svh; min-height: 640px; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 4.4vh, 52px);
+  position: relative; height: 100svh; min-height: 640px; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--gap); --gap: clamp(24px, 4.4vh, 52px);
   padding: 96px var(--pad) clamp(24px, 4vh, 40px); overflow: clip;
   background: radial-gradient(50% 78% at 77% 48%, #262930 0, #16181c 46%, var(--bg) 100%); }
-:root:is(.still, :not(.js)) .hero::before { content: ""; position: absolute; inset: 0; background: var(--still); }
+.hero::before { content: ""; position: absolute; inset: 0; }
+:root:is(.still, :not(.js)) .hero::before { background: var(--still); }
 :root:is(.still, :not(.js)) :is(.spin, .wide) { display: none; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .hero canvas:active { cursor: grabbing; }
@@ -118,7 +119,7 @@ h1 span { display: block; }
 .stage { position: sticky; top: 0; height: 100vh; }
 .stage canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab;
   background: radial-gradient(46% 46% at 52% 50%, #22252b, transparent); mask: linear-gradient(90deg, transparent, #000 18% 95%, transparent); }
-:root:is(.still, :not(.js)) .stage canvas { background: url(assets/barbell-m.webp) 47% 11.9vh / auto 100% no-repeat, radial-gradient(46% 46% at 52% 50%, #22252b, transparent); }
+:root:is(.still, :not(.js)) .stage canvas { background: url(assets/barbell-m.webp) calc(50% + 1.2vw) 50% / auto 35.6vw no-repeat, radial-gradient(46% 46% at 52% 50%, #22252b, transparent); }
 :root:is(.still, :not(.js)) footer canvas { background: url(assets/barbell.webp) 100% 50% / auto 84% no-repeat; }
 .sets { position: relative; padding: clamp(80px, 11vw, 168px) var(--pad) clamp(80px, 9vw, 130px) 24px; max-width: 900px; }
 .sets::before { left: 24px; }
@@ -302,6 +303,7 @@ footer.wrap canvas { position: absolute; right: 0; top: 0; width: 56%; height: 1
   .board { grid-template-columns: 1fr 1fr; }
   .board > div:nth-child(3) { border-left: 0; } .board > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .board .word { font-size: 3.2rem; }
+  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   .answers { grid-template-columns: 1fr 1fr; }
   figure { grid-template-columns: minmax(0, 566px); }
 }
@@ -325,29 +327,34 @@ footer.wrap canvas { position: absolute; right: 0; top: 0; width: 56%; height: 1
 
   .lifts { display: block; } .stage, .wide { display: none; }
   .sets { padding-left: var(--pad); } .sets::before { left: var(--pad); }
-  .view { width: 100vw; margin-left: calc(-1 * var(--pad)); } .strip { height: clamp(230px, 32vh, 440px); }
+  .view { width: 100vw; margin-left: calc(-1 * var(--pad)); } .strip { height: clamp(180px, 32vh, 440px); }
   .split { grid-template-columns: 1fr; }
   .rack > div { --tag: 0px; padding-top: 24px; } .rack dt { position: static; width: 100%; font-size: 1.5rem; }
   footer.wrap canvas { display: none; }
 }
 @media (max-aspect-ratio: 3/2) { .hero { --still: url(assets/barbell.webp) right -80px top 50% / auto 84% no-repeat; } .role { max-width: 25em; } }
 @media (max-aspect-ratio: 13/10) {
-  .hero { --still: url(assets/barbell-m.webp) 62% 0 / auto 62% no-repeat; background: radial-gradient(90% 46% at 55% 30%, #262930 0, #16181c 50%, var(--bg) 100%); }
+  .hero { --still: url(assets/barbell-m.webp) calc(50% + 4vw) 50% / auto min(106%, 97.5vw) no-repeat; background: radial-gradient(90% 46% at 55% 30%, #262930 0, #16181c 50%, var(--bg) 100%); }
+  /* Khoang cho bánh tạ: từ dưới menu tới mép trên của tên. Ảnh tĩnh và bản 3D (main.js đọc chiều cao này) cùng nằm khít vào đây. */
+  .hero::before { position: relative; inset: auto; flex: 1 0 min(52vw, 44svh); margin: -36px calc(-1 * var(--pad)) calc(-24px - var(--gap)); }
+  .hero-text { isolation: isolate; }
+  .hero-text::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--pad)) -50svh; background: linear-gradient(transparent, rgb(13 14 16 / .8) 110px); }
   h1 { font-size: min(13.5vw, 13vh); }
 }
 /* Điện thoại dọc: ảnh tĩnh hiện trước, thanh tạ 3D nạp xong thì thay vào. */
 @media (max-width: 560px) and (max-aspect-ratio: 13/10) {
-  .hero { --still: url(assets/barbell-m.webp) 50% 0 / 100% auto no-repeat; }
-  .js .hero::before { content: ""; position: absolute; inset: 0; background: var(--still); transition: opacity .5s ease-out; }
+  .hero { min-height: 540px; }
+  .js .hero::before { background: var(--still); transition: opacity .5s ease-out; }
   .js .hero.live::before, :root.js:not(.still) .hero:not(.live) canvas { opacity: 0; }
   .hero canvas { transition: opacity .5s ease-out; }
 }
+@media (max-width: 560px) and (max-height: 779px) { .legend { display: none; } }
 @media (max-width: 560px) {
   body { font-size: 1rem; }
-  .hero { gap: 18px; }
-  h1 { font-size: 16.2vw; }
+  .hero { --gap: 18px; }
+  h1 { font-size: min(16.2vw, 9.6svh); }
   .role { margin-top: 12px; font-size: 1.0625rem; }
-  .cta { margin-top: 16px; } .btn { padding: 11px 16px; } .open { margin-top: 12px; }
+  .cta { margin-top: 16px; gap: 8px; } .btn { padding: 11px 16px; } .cta .btn { flex: auto; padding-inline: 8px; font-size: 1rem; text-align: center; } .open { margin-top: 12px; }
   .legend p { display: none; } .legend ul { gap: 2px 18px; }
   .judge { top: 8px; padding: 7px 10px; gap: 10px; } .judge i { width: 18px; height: 18px; }
   .board { grid-template-columns: 1fr; } .board > div + div { border-left: 0; border-top: 1px solid var(--line); }
@@ -357,6 +364,8 @@ footer.wrap canvas { position: absolute; right: 0; top: 0; width: 56%; height: 1
   .dumb thead th:first-child { display: none; } .dumb thead th:nth-last-child(-n+2) { width: auto; padding: 0; white-space: normal; } .dumb .axis { align-self: stretch; } .dumb .axis span { bottom: 2px; }
   .key { margin-right: 4px; }
   .js .play { column-gap: 14px; } .js .out { grid-column: 1 / -1; min-height: 0; margin-top: 8px; } .js .play:not(.done) .out { display: none; }
+  /* Trả lời xong thì chỉ giữ đáp án (và nút đã chọn sai), nhường chỗ cho lời giải. */
+  .done .answers { display: flex; } .done .answers button { flex: 1; } .done .answers button:not(.yes, .no) { display: none; }
   .next { grid-row-end: auto; margin-top: 14px; } .verdict { align-self: center; margin-top: 14px; line-height: 1.4; }
   .cross thead > tr > :first-child { width: 30%; } .cross tbody td { padding-right: 16px; }
   .day tr { display: block; } .day tbody th { display: block; width: auto; padding: 10px 0 0; font-weight: 600; } .day tbody td, .day .axis { display: block; }

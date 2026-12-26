@@ -72,6 +72,8 @@ let round = 0, playing = false;
 const look = () => bar?.look(1, playing ? (pano.scrollLeft + pano.clientWidth / 2) / strip.offsetWidth : null);
 const turnTo = (percent, smooth) => pano.scrollTo({ left: percent / 100 * strip.offsetWidth - pano.clientWidth / 2, behavior: smooth && !reduced ? 'smooth' : 'instant' });
 
+// Cuộn vừa đủ để thấy hết, không khuất sau menu trên hay menu dưới; đang thấy rồi thì đứng yên.
+const bring = s => one(s).scrollIntoView({ block: 'nearest', behavior: reduced ? 'instant' : 'smooth' });
 function start(i) {
   round = i % rounds.length;
   if (!round) dots.forEach(d => { d.className = ''; });
@@ -96,10 +98,9 @@ for (const b of picks) b.addEventListener('click', () => {
     `<i class="box${kind}"${ok === 'ask' ? ` data-n="${i + 1}"` : ''} style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--i:${i}"></i>`).join(''));
   bar?.mark(1, MARKS[ok]);
   turnTo(AIM[ok], true);
-  // Lời giải nằm dưới mép màn hình (hoặc sau menu của điện thoại) thì cuộn trang cho thấy đủ.
-  if (one('.now .out').getBoundingClientRect().bottom > innerHeight - 72) one('.now .say').scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+  bring('.now .out');
 });
-next.addEventListener('click', () => { start(round + 1); picks[0].focus({ preventScroll: true }); });
+next.addEventListener('click', () => { start(round + 1); bring('.now .say'); picks[0].focus({ preventScroll: true }); });
 
 let drag = null; // chuột thì kéo ảnh, cảm ứng thì trình duyệt tự cuộn
 pano.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.target.closest('.strip')) { drag = e.clientX + pano.scrollLeft; pano.setPointerCapture(e.pointerId); } });
@@ -112,11 +113,11 @@ new IntersectionObserver(([e]) => { playing = e.isIntersecting; look(); }, { roo
 // ---- Thanh tạ 3D nạp sau cùng; máy không có GPU thì giữ ảnh tĩnh ----
 const hero = one('.hero');
 const phone = matchMedia('(max-width: 560px) and (max-aspect-ratio: 13/10)').matches; // có sẵn ảnh tĩnh, không cần vội
-// Màn hình dọc: tạ nằm giữa thanh menu và phần chữ, thay vì nằm bên phải.
+// Màn hình dọc: tạ nằm trong khoang mà CSS chừa sẵn giữa menu và tên (.hero::before), trùng khít với ảnh tĩnh.
 const portrait = matchMedia('(max-aspect-ratio: 13/10)');
 function above(w, h) {
-  const room = one('.hero-text').offsetTop - 36;
-  return { size: Math.min(0.92, Math.max(room / w, 0.5)), by: 'w', angle: 0.55, lift: 1, x: 0.04, y: (60 + room / 2) / h - 0.5 };
+  const bay = parseFloat(getComputedStyle(hero, '::before').height), foot = one('.hero-text').offsetTop + 24;
+  return { size: Math.min(0.92, bay / w), by: 'w', angle: 0.55, lift: 1, x: 0.04, y: (foot - bay / 2) / h - 0.5 };
 }
 try {
   const gl = document.createElement('canvas').getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
