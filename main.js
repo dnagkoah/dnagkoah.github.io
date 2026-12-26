@@ -31,14 +31,20 @@ all('.meter, .chart').forEach(el => reveal.observe(el));
 
 // Thanh tạ 3D nạp sau cùng; máy không có WebGL thì dùng ảnh tĩnh.
 const hero = document.querySelector('.hero');
+// Màn hình dọc: tạ nằm giữa thanh menu và phần chữ, thay vì nằm bên phải.
+const portrait = matchMedia('(max-aspect-ratio: 13/10)');
+function above(w, h) {
+  const room = hero.querySelector('.hero-text').offsetTop - 36;
+  return { size: Math.min(0.92, Math.max(room / w, 0.5)), by: 'w', angle: 0.55, lift: 1, x: 0.04, y: (60 + room / 2) / h - 0.5 };
+}
 try {
   const { startScene } = await import('./scene.js');
   const bar = await startScene({
     reduced,
     stages: [
-      { canvas: hero.querySelector('canvas'), dust: true, frame: (w, h) => w > 760
-        ? { size: 0.9, by: 'h', angle: 0.5, lift: 1.05, x: 0.285, y: -0.018 }
-        : { size: Math.max(0.6, Math.min(0.92, (h - 486) / w)), by: 'w', angle: 0.55, lift: 1, x: 0.06, y: -183 / h } }, // chừa chỗ cho phần chữ bên dưới
+      { canvas: hero.querySelector('canvas'), dust: true, frame: (w, h) => portrait.matches
+        ? above(w, h)
+        : { size: 0.9, by: 'h', angle: 0.5, lift: 1.05, x: 0.285, y: -0.018 } },
       { canvas: document.querySelector('.stage canvas'), frame: (w, h) => w / h > 1.1
         ? { size: 0.8, by: 'h', angle: 0.6, lift: 1.1, x: 0.04, y: 0 }
         : { size: 0.84, by: 'w', angle: 0.6, lift: 1.1, x: 0.03, y: 0 } },
