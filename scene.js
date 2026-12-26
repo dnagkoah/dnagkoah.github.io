@@ -11,6 +11,8 @@ let edge = 0;
 for (const p of PLATES) { p.slot = edge + p.t / 2; edge += p.t + 0.012; }
 const OFF_BAR = 11;
 const REST = 5; // giây không ai đụng tới thì thanh tạ nằm yên và ngừng vẽ, đỡ tốn pin
+const small = matchMedia('(max-width: 760px)').matches; // điện thoại: chữ khắc và bóng đổ nhỏ bằng nửa vẫn nét, bớt 60 MB bộ nhớ đồ họa
+const breathe = () => new Promise(r => setTimeout(r));  // nhường máy một nhịp giữa các việc nặng, để cuộn và bấm không bị khựng
 const FOV = 30, SEEN = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 
 function plateGeometry({ r, t }) {
@@ -23,7 +25,7 @@ function plateGeometry({ r, t }) {
 }
 
 function lettering({ r, inner, ink, words, ticks }) {
-  const S = 2048, c = S / 2, k = c / r, cv = document.createElement('canvas');
+  const S = small ? 1024 : 2048, c = S / 2, k = c / r, cv = document.createElement('canvas');
   cv.width = cv.height = S;
   const g = cv.getContext('2d');
   const lip = r - 0.13, mid = (inner + lip) / 2 * k, size = (lip - inner) * k * 0.92;
@@ -41,7 +43,7 @@ function lettering({ r, inner, ink, words, ticks }) {
   });
   if (ticks) for (let i = 0; i < 72; i++) { // vạch 5° quanh vành: 360° của ảnh panorama
     g.save(); g.translate(c, c); g.rotate(i * Math.PI / 36);
-    g.fillRect(-2, -(r - 0.035) * k, 4, (i % 6 ? 0.02 : 0.045) * k); g.restore();
+    g.fillRect(-S / 1024, -(r - 0.035) * k, S / 512, (i % 6 ? 0.02 : 0.045) * k); g.restore();
   }
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -89,11 +91,12 @@ export async function startScene({ stages, reduced, gl }) {
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x0d0e10, 9, 24);
+  await breathe();
   scene.environment = gymLights(renderer);
   scene.environmentIntensity = 0.9;
   const key = new THREE.DirectionalLight(0xffffff, 2.6);
   key.position.set(8, 7, 5); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.radius = 5;
+  key.shadow.mapSize.setScalar(small ? 1024 : 2048); key.shadow.bias = -0.0006; key.shadow.radius = 5;
   Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 22 });
   const rim = new THREE.DirectionalLight(0xdfe8ff, 1.4);
   rim.position.set(-3, 5, -8);
@@ -111,7 +114,9 @@ export async function startScene({ stages, reduced, gl }) {
   add(rod(0.145, 16), grip, -8.5);
   add(rod(0.19, 0.03), new THREE.MeshStandardMaterial({ color: 0x16181c, metalness: 0.4, roughness: 0.5 }), 3.51);
 
-  const plates = PLATES.map(p => {
+  const plates = [];
+  for (const p of PLATES) {
+    await breathe();
     const group = new THREE.Group();
     const body = new THREE.Mesh(plateGeometry(p), new THREE.MeshPhysicalMaterial({
       color: p.color, metalness: p.metal, roughness: p.rough, clearcoat: p.metal < 0.3 ? 0.45 : 0, clearcoatRoughness: 0.35 }));
@@ -125,9 +130,9 @@ export async function startScene({ stages, reduced, gl }) {
     const { uv, position: pos } = lip.geometry.attributes;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.5 - pos.getZ(i) / p.r / 2, 0.5 + pos.getY(i) / p.r / 2);
     lip.position.x = p.t / 2 + 0.002;
-    group.add(body, text, lip); scene.add(group);
-    return group;
-  });
+    group.add(body, text, lip); scene.add(group); plates.push(group);
+    renderer.initTexture(text.material.map);
+  }
 
   // Bánh PanoMix kiêm la bàn cho ảnh 360°: kim đứng yên ở đỉnh, vạch trắng quanh vành là hướng của các vật vừa tìm.
   const red = PLATES[0], glow = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, fog: false, toneMapped: false });
@@ -148,8 +153,9 @@ export async function startScene({ stages, reduced, gl }) {
     new THREE.PointsMaterial({ size: 0.045, map: new THREE.CanvasTexture(dot), transparent: true, opacity: 0.4, depthWrite: false, color: 0xf2f3f5 }));
   scene.add(chalk);
 
-  const dpr = Math.min(window.devicePixelRatio || 1, matchMedia('(max-width: 760px)').matches ? 1.5 : 1.75);
+  const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
+  await renderer.compileAsync(scene, camera); // card đồ họa dịch shader ở nền, trang không phải đứng chờ
   const views = stages.map(s => ({
     ...s, ctx: s.canvas.getContext('2d'), w: 0, h: 0, visible: false, shake: 0, px: 0, py: 0, tx: 0, ty: 0, vel: 0, awake: REST, turn: null, marks: [],
     spin: PLATES.map((_, i) => i * 0.5), x: PLATES.map(() => OFF_BAR), tween: PLATES.map(() => null),
