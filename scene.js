@@ -2,14 +2,15 @@
 import * as THREE from 'three';
 
 const PLATES = [
-  { r: 2.25, inner: 1.87, t: 0.30, color: 0xd9261c, metal: 0.25, rough: 0.42, ink: '#F2F3F5', words: ['PANOMIX', '77.0%', 'ICAART 2027'], ticks: true },
-  { r: 1.85, inner: 1.49, t: 0.30, color: 0x1b1d22, metal: 0.10, rough: 0.62, ink: '#F2F3F5', words: ['HIREWISE', 'LLM CLIENT', 'MCP SERVER'] },
-  { r: 1.47, inner: 1.12, t: 0.26, color: 0x59616b, metal: 0.55, rough: 0.45, ink: '#F2F3F5', words: ['LOKO', 'OR-TOOLS', '6 SOLVERS'] },
-  { r: 1.10, inner: 0.70, t: 0.22, color: 0xc9ced6, metal: 0.95, rough: 0.34, ink: '#0D0E10', words: ['DATA PREP', '119,390 ROWS'] },
+  { r: 2.25, inner: 1.87, t: 0.30, color: 0xd9261c, metal: 0.25, rough: 0.42, ink: '#F2F3F5', words: ['PANOMIX', '25 KG', 'ICAART 2027'], ticks: true },
+  { r: 1.85, inner: 1.49, t: 0.30, color: 0x1b1d22, metal: 0.10, rough: 0.62, ink: '#F2F3F5', words: ['HIREWISE', '20 KG', 'LLM CLIENT'] },
+  { r: 1.47, inner: 1.12, t: 0.26, color: 0x59616b, metal: 0.55, rough: 0.45, ink: '#F2F3F5', words: ['LOKO', '15 KG', 'OR-TOOLS'] },
+  { r: 1.10, inner: 0.70, t: 0.22, color: 0xc9ced6, metal: 0.95, rough: 0.34, ink: '#0D0E10', words: ['DATA PREP', '10 KG'] },
 ];
 let edge = 0;
 for (const p of PLATES) { p.slot = edge + p.t / 2; edge += p.t + 0.012; }
 const OFF_BAR = 11;
+const REST = 5; // giây không ai đụng tới thì thanh tạ nằm yên và ngừng vẽ, đỡ tốn pin
 const FOV = 30, SEEN = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 
 function plateGeometry({ r, t }) {
@@ -77,10 +78,10 @@ function gymLights(renderer) {
   return env;
 }
 
-export async function startScene({ stages, reduced }) {
-  await Promise.race([document.fonts.load('800 80px "Barlow Condensed"', 'PANOMIX 77.0%'), new Promise(r => setTimeout(r, 2500))]);
+export async function startScene({ stages, reduced, gl }) {
+  await Promise.race([document.fonts.load('800 80px "Barlow Condensed"', 'PANOMIX 25 KG'), new Promise(r => setTimeout(r, 2500))]);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas: gl.canvas, context: gl, antialias: true, alpha: true });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -128,6 +129,15 @@ export async function startScene({ stages, reduced }) {
     return group;
   });
 
+  // Bánh PanoMix kiêm la bàn cho ảnh 360°: kim đứng yên ở đỉnh, vạch trắng quanh vành là hướng của các vật vừa tìm.
+  const red = PLATES[0], glow = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, fog: false, toneMapped: false });
+  const needle = new THREE.Mesh(new THREE.CircleGeometry(0.13, 3, -Math.PI / 2).rotateY(Math.PI / 2), glow);
+  needle.position.set(red.slot + red.t / 2, red.r + 0.42, 0); scene.add(needle);
+  const marks = Array.from({ length: 6 }, () => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.075).rotateY(Math.PI / 2).rotateX(Math.PI / 2), glow);
+    m.position.x = red.t / 2; plates[0].add(m); return m;
+  });
+
   // Bụi phấn trong luồng sáng.
   const N = 170, dust = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) dust.set([Math.random() * 12 - 4, Math.random() * 8 - 4, Math.random() * 9 - 3], i * 3);
@@ -141,7 +151,7 @@ export async function startScene({ stages, reduced }) {
   const dpr = Math.min(window.devicePixelRatio || 1, matchMedia('(max-width: 760px)').matches ? 1.5 : 1.75);
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
   const views = stages.map(s => ({
-    ...s, ctx: s.canvas.getContext('2d'), w: 0, h: 0, visible: false, shake: 0, px: 0, py: 0, tx: 0, ty: 0, vel: 0,
+    ...s, ctx: s.canvas.getContext('2d'), w: 0, h: 0, visible: false, shake: 0, px: 0, py: 0, tx: 0, ty: 0, vel: 0, awake: REST, turn: null, marks: [],
     spin: PLATES.map((_, i) => i * 0.5), x: PLATES.map(() => OFF_BAR), tween: PLATES.map(() => null),
   }));
 
@@ -149,12 +159,13 @@ export async function startScene({ stages, reduced }) {
     PLATES.forEach((p, i) => {
       const to = i < count ? p.slot : OFF_BAR;
       if ((view.tween[i]?.to ?? view.x[i]) === to) return;
-      if (reduced) { view.x[i] = to; return; }
+      if (reduced || stagger === null) { view.x[i] = to; return; } // null: đặt sẵn, không trượt vào
       view.tween[i] = { from: view.x[i], to, t: -i * stagger, dur: i < count ? 0.75 : 0.5 };
     });
-    wake();
+    stir(view);
   }
 
+  // Trả về true khi còn thứ đang chuyển động.
   function step(view, dt) {
     view.tween.forEach((tw, i) => {
       if (!tw) return;
@@ -167,13 +178,28 @@ export async function startScene({ stages, reduced }) {
     view.shake *= Math.exp(-9 * dt);
     view.px += (view.tx - view.px) * Math.min(1, 4 * dt);
     view.py += (view.ty - view.py) * Math.min(1, 4 * dt);
-    PLATES.forEach((_, i) => { view.spin[i] -= ((reduced ? 0 : 0.1) + view.vel) * (1 - i * 0.17) * dt; });
+    view.awake = Math.max(0, view.awake - dt);
+    const idle = reduced ? 0 : 0.1 * Math.min(1, view.awake);
+    PLATES.forEach((_, i) => { view.spin[i] -= (idle + view.vel) * (1 - i * 0.17) * dt; });
+    let off = 0;
+    if (view.turn !== null) { // la bàn: quay theo đường ngắn nhất tới hướng đang nhìn
+      const d = view.turn * 2 * Math.PI - view.spin[0]; off = Math.atan2(Math.sin(d), Math.cos(d));
+      view.spin[0] += reduced ? off : off * (1 - Math.exp(-10 * dt));
+    }
+    return idle > 0 || view.tween.some(Boolean) || Math.abs(view.vel) > 0.004 || view.shake > 0.01 || Math.abs(off) > 0.002
+      || Math.abs(view.tx - view.px) + Math.abs(view.ty - view.py) > 0.004;
   }
 
   function draw(view, now) {
     const { w, h } = view;
     if (!w || !h) return;
     plates.forEach((g, i) => { g.position.x = view.x[i]; g.rotation.x = view.spin[i]; g.visible = view.x[i] < OFF_BAR; });
+    needle.visible = view.turn !== null;
+    marks.forEach((m, i) => {
+      m.visible = needle.visible && i < view.marks.length;
+      const a = -view.marks[i] / 50 * Math.PI, r = red.r + 0.17;
+      if (m.visible) { m.position.y = Math.cos(a) * r; m.position.z = Math.sin(a) * r; m.rotation.x = a; }
+    });
     // size: đường kính bánh lớn nhất chiếm bao nhiêu phần chiều cao (hoặc chiều rộng) của khung.
     const f = view.frame(w, h), dist = 4.5 / (f.size * SEEN * (f.by === 'w' ? w / h : 1));
     const a = f.angle + view.px * 0.12;
@@ -194,10 +220,12 @@ export async function startScene({ stages, reduced }) {
   function frame(now) {
     raf = 0;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    for (const v of views) if (v.visible) { step(v, dt); draw(v, now); }
-    if (views.some(v => v.visible && (!reduced || Math.abs(v.vel) > 0.01))) wake();
+    let moving = false;
+    for (const v of views) if (v.visible) { moving = step(v, dt) || moving; draw(v, now); }
+    if (moving) wake();
   }
   function wake() { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); }
+  function stir(view) { view.awake = REST; wake(); }
   document.addEventListener('visibilitychange', wake);
 
   function resize() {
@@ -221,18 +249,24 @@ export async function startScene({ stages, reduced }) {
     v.canvas.addEventListener('pointermove', e => {
       if (!drag) return;
       v.vel = THREE.MathUtils.clamp(v.vel + (e.clientX - drag[0] + e.clientY - drag[1]) * 0.02, -9, 9);
-      drag = [e.clientX, e.clientY]; wake();
+      drag = [e.clientX, e.clientY]; stir(v);
     });
     for (const t of ['pointerup', 'pointercancel']) v.canvas.addEventListener(t, () => { drag = null; });
   }
   if (!reduced && matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => {
     for (const v of views) { v.tx = e.clientX / innerWidth - 0.5; v.ty = e.clientY / innerHeight - 0.5; }
+    wake();
   }, { passive: true });
   let lastY = scrollY;
   if (!reduced) addEventListener('scroll', () => {
     for (const v of views) v.vel = THREE.MathUtils.clamp(v.vel + (scrollY - lastY) * 0.0016, -5, 5);
-    lastY = scrollY;
+    lastY = scrollY; wake();
   }, { passive: true });
 
-  return { load: (i, count, stagger) => load(views[i], count, stagger), total: PLATES.length };
+  return {
+    total: PLATES.length,
+    load: (i, count, stagger) => load(views[i], count, stagger),
+    look: (i, turn) => { views[i].turn = turn; stir(views[i]); },  // 0..1 vòng tính từ mép trái ảnh, null: thôi làm la bàn
+    mark: (i, percents) => { views[i].marks = percents; wake(); },
+  };
 }

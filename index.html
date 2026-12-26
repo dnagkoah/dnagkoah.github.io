@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-vi="Nguyễn Hoàng Đăng Khoa, ứng viên thực tập AI Engineer">Nguyễn Hoàng Đăng Khoa, AI Engineer intern candidate</title>
-<meta name="description" content="Computer Science student at HCMUS working on vision-language models. First author at ICAART 2027. Projects: PanoMix, HireWise, Loko.">
+<meta name="description" content="Third-year Computer Science student at HCMUS and first author at ICAART 2027. I train vision-language models to find the right object, and to ask when they aren’t sure.">
 <meta property="og:title" content="Nguyễn Hoàng Đăng Khoa, AI Engineer intern candidate">
-<meta property="og:description" content="Computer Science student at HCMUS. Training models and heavy lifts.">
+<meta property="og:description" content="I train vision-language models to find the right object, and to ask when they aren’t sure. First author, ICAART 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dnagkoah.github.io/">
 <meta property="og:image" content="https://dnagkoah.github.io/assets/og.jpg">
@@ -14,6 +14,7 @@
 <link rel="canonical" href="https://dnagkoah.github.io/">
 <meta name="theme-color" content="#0D0E10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23FF3B30' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/barbell-m.webp" media="(max-width: 560px) and (max-aspect-ratio: 13/10)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -27,14 +28,14 @@
 
 <header class="top">
   <a class="mark" href="#hero">Đăng Khoa</a>
-  <nav aria-label="Sections">
+  <nav aria-label="Sections" data-vi-aria-label="Các phần">
     <a href="#records" data-vi="Kỷ lục">Records</a>
     <a href="#lifts" data-vi="Dự án">Projects</a>
     <a href="#rack" data-vi="Kỹ năng">Skills</a>
     <a href="#papers" data-vi="Bài báo">Papers</a>
     <a href="#contact" data-vi="Liên hệ">Contact</a>
   </nav>
-  <div class="lang" role="group" aria-label="Language">
+  <div class="lang" role="group" aria-label="Language" data-vi-aria-label="Ngôn ngữ">
     <button type="button" data-lang="en" aria-pressed="true">EN</button>
     <button type="button" data-lang="vi" aria-pressed="false">VI</button>
   </div>
@@ -46,14 +47,15 @@
   <canvas aria-hidden="true"></canvas>
   <div class="hero-text">
     <h1>Nguyễn Hoàng <span>Đăng Khoa</span></h1>
-    <p class="role" data-vi="Ứng viên thực tập AI Engineer, sinh viên Khoa học máy tính tại HCMUS. Train model và nâng tạ nặng.">AI Engineer intern candidate, studying Computer Science at HCMUS. Training models and heavy lifts.</p>
+    <p class="role" data-vi="Mình train model thị giác-ngôn ngữ để tìm đúng vật, và biết hỏi lại khi chưa chắc. Sinh viên năm 3 Khoa học máy tính ở HCMUS, tác giả chính tại ICAART 2027.">I train vision-language models to find the right object, and to ask when they aren’t sure. <span class="nb">Third-year</span> CS student at HCMUS, first author at ICAART 2027.</p>
     <p class="cta">
       <a class="btn" href="#lifts" data-vi="Xem dự án">View projects</a>
-      <a class="btn line" data-cv href="assets/NguyenHoangDangKhoa_CV_EN.pdf" data-vi="Tải CV (PDF)">Download CV (PDF)</a>
+      <a class="btn line" href="assets/NguyenHoangDangKhoa_CV_EN.pdf" data-vi-href="assets/NguyenHoangDangKhoa_CV_VI.pdf" data-vi="Tải CV (PDF)">Download CV (PDF)</a>
     </p>
+    <p class="open" data-vi="Đang tìm chỗ thực tập AI Engineer và lab nghiên cứu ở TP.HCM.">Open to AI Engineer internships and lab research in Ho Chi Minh City.</p>
   </div>
   <div class="legend">
-    <p data-vi="Mỗi bánh tạ là một dự án. Kéo để xoay.">Each plate is a project. Drag to spin.</p>
+    <p><span data-vi="Mỗi bánh tạ là một dự án.">Each plate is a project.</span> <span class="spin" data-vi="Kéo để xoay.">Drag to spin.</span></p>
     <ul>
       <li><a href="#panomix"><i class="plate p1"></i>PanoMix</a></li>
       <li><a href="#hirewise"><i class="plate p2"></i>HireWise</a></li>
@@ -63,7 +65,7 @@
   </div>
 </section>
 
-<section class="records wrap" id="records">
+<section class="wrap" id="records">
   <h2 data-vi="Kỷ lục cá nhân">Personal records</h2>
   <dl class="board">
     <div>
@@ -74,21 +76,21 @@
     </div>
     <div>
       <dt data-vi="Hội nghị quốc tế">International paper</dt>
-      <dd class="num">CORE B</dd>
-      <dd class="lights" aria-hidden="true"><i></i><i></i><i></i></dd>
-      <dd data-vi="Tác giả chính, được nhận tại ICAART 2027">First author, accepted at ICAART 2027</dd>
+      <dd class="num word" data-vi="Tác giả chính">1st author</dd>
+      <dd class="lights"><i></i><i></i><i></i><span data-vi="3 đèn trắng: nâng đạt">3 white lights: good lift</span></dd>
+      <dd data-vi="Được nhận tại ICAART 2027 (CORE hạng B)">Accepted at ICAART 2027 (CORE rank B)</dd>
     </div>
     <div>
-      <dt data-vi="Độ chính xác PanoMix">PanoMix accuracy</dt>
-      <dd class="num">77.0<small>%</small></dd>
-      <dd class="meter" aria-hidden="true" style="--v:77;--old:55.1"><b></b><i></i></dd>
-      <dd data-vi="Tăng 21,9 điểm phần trăm từ mức 55,1% sau khi fine-tune bằng LoRA">Up 21.9 points from 55.1% after LoRA fine-tuning</dd>
+      <dt data-vi="Câu lệnh mơ hồ">Ambiguous commands</dt>
+      <dd class="num">0 → 84<small>%</small></dd>
+      <dd class="meter" aria-hidden="true" style="--v:84.1;--old:0"><b></b><i></i></dd>
+      <dd data-vi="PanoMix biết hỏi lại “cái nào?” ở 116 trên 138 câu lệnh, trước khi train là 0">PanoMix now asks “which one?” in 116 of 138 cases, up from none before training</dd>
     </div>
     <div>
       <dt data-vi="Thời gian mỗi câu lệnh">Time per command</dt>
       <dd class="num">0.98<small>s</small></dd>
       <dd class="meter" aria-hidden="true" style="--v:28.8;--old:100"><b></b><i></i></dd>
-      <dd data-vi="Bản 8 góc nhìn, giảm từ 3,40 giây và chỉ mất 0,4 điểm chính xác">8-view version, down from 3.40 s for 0.4 points of accuracy</dd>
+      <dd data-vi="8 góc nhìn ở 512 px thay vì 20 góc ở 800 px, giảm từ 3,40 giây và chỉ mất 0,4 điểm chính xác">8 views at 512 px instead of 20 at 800 px, down from 3.40 s for 0.4 points of accuracy</dd>
     </div>
   </dl>
 </section>
@@ -97,27 +99,76 @@
   <div class="stage" id="bar"><canvas aria-hidden="true"></canvas></div>
   <div class="sets">
     <h2 data-vi="Bài tập chính">Main lifts</h2>
+    <p class="creed" data-vi="<b>Chỉ tính rep sạch.</b> PanoMix hỏi lại thay vì đoán bừa. HireWise đưa bằng chứng cho từng điểm. Đồ án dữ liệu đo xem dữ liệu bẩn thổi phồng điểm số bao nhiêu."><b>Only clean reps count.</b> PanoMix asks instead of guessing. HireWise shows the evidence for each score. The data study measures how far dirty data inflates one.</p>
 
     <article class="lift" id="panomix">
       <h3><i class="plate p1"></i>PanoMix</h3>
-      <p class="meta" data-vi="Nghiên cứu, tác giả chính, Robotics &amp; IoT, HCMUS">First-author research, Robotics &amp; IoT, HCMUS</p>
-      <p class="lead" data-vi="Đưa vào một ảnh 360° và một câu lệnh như “find the chair”. Hệ thống chỉ ra đúng vật, chỉ ra tất cả, báo không có, hoặc hỏi lại bạn muốn cái nào.">Give it a 360° photo and a command like “find the chair”. It points to the right object, points to all of them, says there is none, or asks which one you mean.</p>
-      <ol class="steps">
-        <li data-vi="LLM phân tích câu lệnh">An LLM parses the command</li>
-        <li data-vi="Cắt ảnh panorama thành 20 góc nhìn phẳng">The panorama is cut into 20 flat views</li>
-        <li data-vi="Grounding DINO đề xuất các vật có thể đúng">Grounding DINO proposes candidates</li>
-        <li data-vi="Qwen3-VL-4B, fine-tune bằng LoRA, kiểm tra từng vật">Qwen3-VL-4B, fine-tuned with LoRA, checks each one</li>
-        <li data-vi="Trả lời: một vật, tất cả, không có, hoặc hỏi lại">It answers: one, all, none, or ask back</li>
-      </ol>
-      <p data-vi="Mình xây bộ benchmark gồm 2.862 câu lệnh kiểm tra chia thành sáu nhóm, loại hơn 1.400 dòng train bị rò rỉ, rồi so sánh năm phương pháp với cùng mức tính toán: khoảng 10 giờ GPU mỗi phương pháp trên một card 16 GB.">I built the benchmark, 2,862 test commands in six suites, removed more than 1,400 leaked training rows, then compared five methods on the same compute: about 10 GPU-hours each on one 16 GB card.</p>
+      <p class="meta" data-vi="Nghiên cứu, tác giả chính, CLB Robotics &amp; IoT, HCMUS">First-author research, Robotics &amp; IoT Club, HCMUS</p>
+      <p class="lead" data-vi="Mình train cả hai nửa của pipeline. Chỉ một nửa có tác dụng: dạy model chọn vật thêm 26,6 điểm, fine-tune detector không thêm gì.">I trained both halves of this pipeline. Only one mattered: teaching the model to choose added 26.6 points, <span class="nb">fine-tuning</span> the detector added none.</p>
+      <p data-vi="Bài toán: nhận một ảnh 360° và một câu lệnh như “tìm cái ghế”, rồi chỉ vào một vật, chỉ ra tất cả, báo không có, hoặc hỏi lại bạn muốn cái nào.">The task: take a 360° photo and a command like “find the chair”, then point to one object, point to all of them, say there is none, or ask which one you mean.</p>
+
+      <div class="play" id="play">
+        <div class="intro">
+          <h4 data-vi="Thử làm robot">Your turn: be the robot</h4>
+          <p class="tally" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+          <p><span data-vi="Kéo ảnh để nhìn quanh phòng gym, rồi trả lời từng câu lệnh theo cách robot nên làm.">Drag the photo to look around the gym, then answer each command the way a robot should.</span> <span class="wide" data-vi="Bánh tạ đỏ xoay theo bạn như la bàn, mỗi vạch là 5°.">The red plate turns with you like a compass, 5° per mark.</span></p>
+        </div>
+        <ol class="rounds" aria-live="polite">
+          <li class="now" data-ok="one">
+            <p class="say" data-vi="“Tìm cái TV trên tường”">“Find the TV on the wall”</p>
+            <p class="out" data-vi="Chỉ có một cái, nên chỉ thẳng vào nó. Loại câu lệnh này model làm đúng 92,5% sau khi train, trước đó là 82,2%.">There is exactly one, so point to it. The model gets 92.5% of commands like this right after training, up from 82.2%.</p>
+          </li>
+          <li data-ok="ask">
+            <p class="say" data-vi="“Tìm cái cửa sổ”">“Find the window”</p>
+            <p class="out" data-vi="Riêng phòng này đã có ít nhất sáu cửa sổ, nên phải hỏi lại cái nào. Trong 138 câu lệnh kiểu này, model chưa train không hỏi lần nào và 125 lần chọn đại một cái. Train xong, nó hỏi lại 116 lần.">This room alone has at least six, so ask which one. In 138 commands like this, the untrained model never asked and picked one anyway 125 times. After training it asks in 116.</p>
+          </li>
+          <li data-ok="none">
+            <p class="say" data-vi="“Tìm máy chạy bộ”">“Find the treadmill”</p>
+            <p class="out" data-vi="Không có cái nào. Máy chèo và xe đạp tập chỉ trông hao hao. Với vật không có trong ảnh, model nay báo đúng 113 trên 139 lần, trước khi train là 39.">There isn’t one. The rowers and the bikes only look close. When an object is missing, the model now says so 113 times out of 139, up from 39.</p>
+          </li>
+          <li data-ok="all">
+            <p class="say" data-vi="“Tìm tất cả bóng đỏ”">“Find all the red balls”</p>
+            <p class="out" data-vi="Có hai giá bóng ở hai phòng, sót một quả là hỏng cả lần nâng. Đây vẫn là điểm yếu của model: đúng 26 trên 132 câu lệnh, trước khi train là 0.">There are two racks in two rooms, and missing one ball fails the lift. This is still the model’s weak spot: 26 of 132 commands, up from none.</p>
+          </li>
+        </ol>
+        <div class="view">
+          <div class="pano" tabindex="0" role="group" aria-label="360° photo of a gym. Scroll sideways to look around" data-vi-aria-label="Ảnh 360° chụp phòng gym. Cuộn ngang để nhìn quanh">
+            <div class="strip">
+              <img src="assets/gym.webp" width="3600" height="680" loading="lazy" draggable="false" alt="Gym with six windows, two racks of red balls in two rooms, exercise bikes, rowing machines and one TV on the wall" data-vi-alt="Phòng gym có sáu cửa sổ, hai giá bóng đỏ ở hai phòng, xe đạp tập, máy chèo và một TV trên tường">
+            </div>
+          </div>
+          <p class="judge" aria-hidden="true"><i></i><i></i><i></i></p>
+        </div>
+        <div class="answers" role="group" aria-label="Your answer" data-vi-aria-label="Câu trả lời của bạn">
+          <button type="button" value="one" data-vi="Chỉ vào một cái">Point to one</button>
+          <button type="button" value="all" data-vi="Chỉ ra tất cả">Point to all</button>
+          <button type="button" value="none" data-vi="Báo không có">Say there is none</button>
+          <button type="button" value="ask" data-vi="Hỏi lại cái nào">Ask which one</button>
+        </div>
+        <p class="verdict" role="status"><b class="yes" hidden data-vi="Ba đèn trắng, nâng đạt.">Three white lights, good lift.</b><b class="no" hidden data-vi="Ba đèn đỏ, chưa đạt.">Three red lights, no lift.</b></p>
+        <button type="button" class="btn next" hidden><span class="more" data-vi="Câu tiếp theo">Next command</span><span class="again" data-vi="Chơi lại">Play again</span></button>
+        <p class="credit" data-vi="Số liệu lấy từ 2.862 câu lệnh kiểm tra của mình, không phải từ ảnh này. Khung trong ảnh do mình đánh dấu tay. Ảnh: <a href=&quot;https://polyhaven.com/a/crossfit_gym&quot;>Crossfit Gym</a> của Dimitrios Savva và Jarod Guest, Poly Haven, CC0.">Scores come from my 2,862 test commands, not from this photo. I marked the boxes in it by hand. Photo: <a href="https://polyhaven.com/a/crossfit_gym">Crossfit Gym</a> by Dimitrios Savva and Jarod Guest, Poly Haven, CC0.</p>
+      </div>
+
+      <p data-vi="Bên trong, một LLM phân tích câu lệnh, Grounding DINO đề xuất các vật có thể đúng trên 20 góc nhìn cắt từ ảnh panorama, rồi Qwen3-VL-4B fine-tune bằng LoRA chọn trong số đó. Mình train từng nửa có và không để xem nửa nào làm nên điểm số.">Inside, an LLM parses the command, Grounding DINO proposes candidates in 20 views cut from the panorama, and Qwen3-VL-4B, fine-tuned with LoRA, chooses among them. I ran it with each half trained or not, to see which one earns the score.</p>
+
+      <table class="chart cross">
+        <caption data-vi="Độ chính xác trung bình trên sáu bộ kiểm tra">Average accuracy over the six test suites</caption>
+        <thead><tr><td></td><th scope="col" data-vi="Detector gốc">Original detector</th><th scope="col" data-vi="Detector đã fine-tune">Fine-tuned detector</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-vi="Chỉ có detector">Detector alone</th><td style="--b:51.1">51.1%</td><td style="--b:47.3">47.3%</td></tr>
+          <tr class="me"><th scope="row" data-vi="Thêm bước chọn đã train">With the trained chooser</th><td style="--b:77.7">77.7%</td><td style="--b:77">77.0%</td></tr>
+        </tbody>
+      </table>
+      <p class="note" data-vi="Số chính vẫn là 77,0%. Bản 77,7% là lần chạy kiểm tra chéo sau khi đã chốt cấu hình, hai số coi như ngang nhau.">The headline number stays 77.0%. The 77.7% run was a cross-check made after the setup was fixed, and the two are on par.</p>
 
       <table class="chart dumb">
-        <caption data-vi="Fine-tune nâng độ chính xác trung bình từ 55,1% lên 77,0%">Fine-tuning raised average accuracy from 55.1% to 77.0%</caption>
+        <caption data-vi="Từ pipeline zero-shot (55,1%) tới bản đã train (77,0%)">From the zero-shot pipeline (55.1%) to the trained one (77.0%)</caption>
         <thead><tr>
           <th scope="col" data-vi="Nhóm kiểm tra">Test suite</th>
-          <td class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></td>
-          <th scope="col"><i class="key old"></i><span data-vi="Trước">Before</span></th>
-          <th scope="col"><i class="key new"></i><span data-vi="Sau">After</span></th>
+          <th scope="col" class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></th>
+          <th scope="col"><i class="key old"></i><span data-vi="Trước (%)">Before (%)</span></th>
+          <th scope="col"><i class="key new"></i><span data-vi="Sau (%)">After (%)</span></th>
         </tr></thead>
         <tbody>
           <tr style="--a:82.2;--b:92.5"><th scope="row" data-vi="Chỉ có một vật như vậy">Only one such object</th><td class="track" aria-hidden="true"><i></i></td><td>82.2</td><td>92.5</td></tr>
@@ -125,88 +176,99 @@
           <tr style="--a:83.9;--b:87.2"><th scope="row" data-vi="Hướng so với người nhìn">Direction from the viewer</th><td class="track" aria-hidden="true"><i></i></td><td>83.9</td><td>87.2</td></tr>
           <tr style="--a:44.3;--b:66.7"><th scope="row" data-vi="Cảnh lộn xộn, ý định">Clutter and intent</th><td class="track" aria-hidden="true"><i></i></td><td>44.3</td><td>66.7</td></tr>
           <tr style="--a:40.4;--b:69.7"><th scope="row" data-vi="Vật không có trong ảnh">Object not there</th><td class="track" aria-hidden="true"><i></i></td><td>40.4</td><td>69.7</td></tr>
-          <tr style="--a:0;--b:52.6"><th scope="row" data-vi="Nhiều vật cùng khớp">Several matches</th><td class="track" aria-hidden="true"><i></i></td><td>0.0</td><td>52.6</td></tr>
+          <tr style="--a:0;--b:84.1"><th scope="row" data-vi="Nhiều vật khớp, cần hỏi lại">Several match, ask back</th><td class="track" aria-hidden="true"><i></i></td><td>0.0</td><td>84.1</td></tr>
+          <tr style="--a:0;--b:19.7"><th scope="row" data-vi="Nhiều vật khớp, cần tìm hết">Several match, find all</th><td class="track" aria-hidden="true"><i></i></td><td>0.0</td><td>19.7</td></tr>
         </tbody>
-        <tfoot><tr style="--a:55.1;--b:77"><th scope="row" data-vi="Trung bình">Average</th><td class="track" aria-hidden="true"><i></i></td><td>55.1</td><td>77.0</td></tr></tfoot>
+        <tfoot><tr style="--a:55.1;--b:77"><th scope="row" data-vi="Trung bình sáu bộ">Average of six suites</th><td class="track" aria-hidden="true"><i></i></td><td>55.1</td><td>77.0</td></tr></tfoot>
       </table>
+      <p class="note" data-vi="Hai dòng “nhiều vật khớp” là hai nửa của bộ thứ sáu, gộp lại đi từ 0,0 lên 52,6.">The two “several match” rows are halves of the sixth suite, which goes from 0.0 to 52.6 as a whole.</p>
 
-      <div class="pair">
-        <table class="chart bars">
-          <caption data-vi="Hai model pre-train trên ảnh panorama vẫn cao hơn">Two models pre-trained on panoramas still score higher</caption>
-          <tbody>
-            <tr style="--b:83.7"><th scope="row">PanoWorld, 9.4B</th><td>83.7%</td></tr>
-            <tr style="--b:80.8"><th scope="row">EAGLE-360, 4B</th><td>80.8%</td></tr>
-            <tr class="me" style="--b:77"><th scope="row" data-vi="Của mình, dùng Qwen3-VL-4B">Mine, with Qwen3-VL-4B</th><td>77.0%</td></tr>
-            <tr style="--b:57"><th scope="row">HVS-3B</th><td>57.0%</td></tr>
-            <tr style="--b:40.4"><th scope="row">PanoSeeker-like</th><td>40.4%</td></tr>
-          </tbody>
-        </table>
-        <table class="chart bars">
-          <caption data-vi="Ít góc nhìn hơn: nhanh gấp 3,5 lần, mất 0,4 điểm">Fewer views: 3.5 times faster, 0.4 points lower</caption>
-          <tbody>
-            <tr style="--b:100"><th scope="row" data-vi="20 góc nhìn, đúng 77,0%">20 views, 77.0% accurate</th><td>3.40 s</td></tr>
-            <tr class="me" style="--b:28.8"><th scope="row" data-vi="8 góc nhìn, đúng 76,6%">8 views, 76.6% accurate</th><td>0.98 s</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="links"><a href="https://github.com/dnag-koah/PanoMix" data-vi="Code trên GitHub">Code on GitHub</a><a href="https://doi.org/10.5281/zenodo.25116896" data-vi="Bản lưu trên Zenodo">Archive on Zenodo</a><a href="https://doi.org/10.5281/zenodo.25119689" data-vi="Trọng số model">Model weights</a></p>
+      <p data-vi="Mình xây bộ benchmark: 2.862 câu lệnh kiểm tra chia thành sáu bộ, loại hơn 1.400 dòng bị rò rỉ khỏi tập train. So với bốn baseline trên cùng mức fine-tune, khoảng 10 giờ GPU trên một card 16 GB, pipeline đứng thứ ba trong năm. Hai model đứng trên, PanoWorld (83,7%) và EAGLE-360 (80,8%), đã được pre-train trên ảnh panorama từ trước.">I built the benchmark: 2,862 test commands in six suites, with more than 1,400 leaked rows removed from the training set. Against four baselines on the same fine-tuning budget, about 10 GPU-hours on one 16 GB card, the pipeline ranks third of five. The two ahead, PanoWorld (83.7%) and EAGLE-360 (80.8%), had already been pre-trained on panoramas.</p>
+      <p data-vi="Chỗ còn yếu: model tìm đủ mọi vật ở 26 trên 132 câu lệnh, và vẫn hỏi lại ở 15 trên 35 câu kiểm tra dù chỉ có một vật.">Where it still fails: it finds every match in only 26 of 132 commands, and it asks back in 15 of 35 checks where there was only one object.</p>
+      <p class="links"><a href="https://github.com/dnag-koah/PanoMix" data-vi="Code trên GitHub">Code on GitHub</a><a href="https://doi.org/10.5281/zenodo.25119689" data-vi="Trọng số model">Model weights</a><a href="https://doi.org/10.5281/zenodo.25116896" data-vi="Bản lưu trên Zenodo">Archive on Zenodo</a><a href="#papers" data-vi="Đọc bài báo">The paper</a></p>
     </article>
 
     <article class="lift" id="hirewise">
       <h3><i class="plate p2"></i>HireWise</h3>
       <p class="meta" data-vi="Nhóm 4 người, tháng 6 đến tháng 9/2026">Team of four, June to September 2026</p>
       <p class="lead" data-vi="Công cụ tuyển dụng đọc CV, chấm điểm theo mô tả công việc và chỉ ra bằng chứng cho từng điểm.">A recruiting tool that reads CVs, scores them against a job description and shows the evidence behind each score.</p>
-      <img src="assets/hirewise.webp" width="1440" height="800" loading="lazy" alt="HireWise dashboard with four open jobs, and the chatbot answering which positions are open" data-vi-alt="Bảng điều khiển HireWise với bốn vị trí đang tuyển, chatbot đang trả lời các vị trí đang mở">
+      <figure>
+        <img src="assets/hirewise.webp" width="566" height="414" loading="lazy" alt="HireWise scoring screen: required skills 78, with six skills found in the CV and PivotTable missing; experience 85, with two past jobs found and banking experience missing" data-vi-alt="Màn chấm điểm của HireWise: kỹ năng bắt buộc 78 điểm, tìm thấy sáu kỹ năng trong CV và thiếu PivotTable; kinh nghiệm 85 điểm, tìm thấy hai công việc và thiếu kinh nghiệm ngân hàng">
+        <figcaption data-vi="Chấm một CV mẫu. Điểm nào cũng ghi rõ CV chứng minh được gì và còn thiếu gì.">Scoring a sample CV. Every score lists what the CV proves and what is missing. The interface is in Vietnamese.</figcaption>
+      </figure>
       <h4 data-vi="Phần mình làm">My part</h4>
       <ul>
-        <li data-vi="LLM client dùng chung cho đọc CV, chấm điểm và tìm bằng chứng: chuyển từ Gemini sang Groq, trả về JSON, tự thử lại khi bị giới hạn lượt gọi">Shared LLM client for résumé parsing, scoring and evidence: moved it from Gemini to Groq, with JSON output and automatic retries on rate limits</li>
-        <li data-vi="MCP server đầu tiên của dự án và phần Docker">The project’s first MCP server and its Docker setup</li>
-        <li data-vi="REST API và giao diện React để rút gọn danh sách ứng viên, phân quyền admin và HR">REST APIs and React screens for shortlisting, with separate admin and HR roles</li>
+        <li><span data-vi="Chuyển LLM client dùng chung từ Gemini sang Groq vì gói miễn phí liên tục vượt giới hạn khi chấm cả lô CV. Thêm JSON mode và thử tối đa năm lần, mỗi lần chờ lâu hơn">Moved the shared LLM client from Gemini to Groq after the free tier kept hitting rate limits on batches of CVs. Added JSON mode and up to five tries with backoff</span> <a class="sha" href="https://github.com/dnagkoah/HireWise/commit/f88359b">f88359b</a></li>
+        <li><span data-vi="Dựng service MCP đầu tiên và container Docker, sau đó cả nhóm phát triển lên 20 tool">Set up the first MCP service and its Docker container; the team later grew it to 20 tools</span> <a class="sha" href="https://github.com/dnagkoah/HireWise/commit/2fe7334">2fe7334</a></li>
+        <li><span data-vi="REST API và giao diện React để rút gọn danh sách ứng viên, phân quyền admin và HR">REST APIs and React screens for shortlisting, with separate admin and HR roles</span> <a class="sha" href="https://github.com/dnagkoah/HireWise/commit/bbc6204">bbc6204</a></li>
       </ul>
-      <p class="links"><a href="https://github.com/dnagkoah/HireWise" data-vi="Code trên GitHub">Code on GitHub</a></p>
+      <p class="links"><a href="https://github.com/dnagkoah/HireWise/blob/main/README.en.md" data-vi-href="https://github.com/dnagkoah/HireWise" data-vi="Code trên GitHub">Code on GitHub</a></p>
     </article>
 
     <article class="lift" id="loko">
       <h3><i class="plate p3"></i>Loko</h3>
       <p class="meta" data-vi="Nhóm 6 người, tháng 10 đến tháng 12/2025">Team of six, October to December 2025</p>
-      <p class="lead" data-vi="Ứng dụng du lịch biến thành phố, sở thích và khung giờ của bạn thành lịch trình từng ngày.">A travel planner that turns your city, interests and hours into a day-by-day route.</p>
-      <img src="assets/loko.webp" width="1440" height="650" loading="lazy" alt="Loko trip form: pick interests such as food or adventure, and set the hours of the day" data-vi-alt="Màn hình Loko chọn sở thích như ẩm thực, mạo hiểm và khung giờ hoạt động">
+      <p class="lead" data-vi="Ứng dụng du lịch biến thành phố, sở thích và khung giờ của bạn thành lịch trình từng ngày.">A travel planner that turns your city, interests and hours into a <span class="nb">day-by-day</span> route.</p>
+      <table class="chart day">
+        <caption data-vi="Cùng một bãi biển, mỗi kiểu chuyến đi thích một giờ khác">Same beach, different hours: when each trip style wants you there</caption>
+        <thead><tr><th scope="col" data-vi="Kiểu chuyến đi">Trip style</th><th scope="col" class="axis" aria-hidden="true"><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-vi="Mạo hiểm">Adventure</th><td><p style="--to:21.4" data-vi="Leo núi, lặn biển trước 11:00">Mountains and dives before 11:00</p></td></tr>
+          <tr><th scope="row" data-vi="Lịch sử">History</th><td><p style="--to:57.1" data-vi="Bảo tàng, thành cổ trước 16:00">Museums and citadels before 16:00</p></td></tr>
+          <tr><th scope="row" data-vi="Nghỉ dưỡng">Vacation</th><td><p style="--to:67.9" data-vi="Biển và đảo trước 17:30">Beaches and islands before 17:30</p></td></tr>
+          <tr><th scope="row" data-vi="Trăng mật">Honeymoon</th><td><p style="--to:71.4" data-vi="Biển và đảo trước 18:00">Beaches and islands before 18:00</p><p class="late" style="--from:60.7" data-vi="Ngắm cảnh, du thuyền từ 16:30">Viewpoints and cruises from 16:30</p></td></tr>
+          <tr><th scope="row" data-vi="Chụp ảnh">Photography</th><td><p style="--to:67.9" data-vi="Thác nước, đồng hoa trước 17:30">Waterfalls and flower fields before 17:30</p><p class="late" style="--from:57.1" data-vi="Biển, điểm ngắm cảnh từ 16:00">Beaches and viewpoints from 16:00</p></td></tr>
+          <tr><th scope="row" data-vi="Về đêm">Nightlife</th><td><p class="late" style="--from:71.4" data-vi="Chợ đêm từ 18:00">Night markets from 18:00</p><p class="late" style="--from:92.9" data-vi="Bar, lửa trại từ 21:00">Bars and campfires from 21:00</p></td></tr>
+        </tbody>
+      </table>
       <h4 data-vi="Phần mình làm">My part</h4>
       <ul>
-        <li data-vi="Sáu solver theo kiểu chuyến đi (mạo hiểm, lịch sử, trăng mật, giải trí đêm, chụp ảnh, nghỉ dưỡng), mô hình hoá thành bài toán định tuyến xe có khung giờ bằng Google OR-Tools">Six solvers, one per trip style (adventure, history, honeymoon, nightlife, photography, vacation), modelled as vehicle routing with time windows in Google OR-Tools</li>
+        <li data-vi="Viết sáu trong tám solver OR-Tools, chính là sáu dòng ở trên. Mỗi solver là một bài toán định tuyến xe có khung giờ">Wrote six of the eight OR-Tools solvers, the six rows above. Each one is a vehicle routing problem with time windows</li>
+        <li data-vi="Chỉnh thanh năng lượng trong ngày cho từng kiểu. Xuống thấp thì lịch tự chèn giờ về khách sạn: khách du lịch cũng cần nghỉ giữa hiệp">Tuned the daily energy budget for each style. When it runs low, the plan adds a hotel break: rest between sets, for tourists</li>
         <li data-vi="Dùng Gemini gắn nhãn địa điểm và viết mô tả hoạt động">Gemini tags for places and descriptions for activities</li>
-        <li data-vi="Unit test cho các solver, chuyển khoá bí mật sang biến môi trường">Unit tests for the solvers, and secrets moved to environment variables</li>
+        <li data-vi="Chín test chạy offline cho luật của solver, ví dụ không bao giờ ghé nơi đã đóng cửa">Nine offline tests for the solver rules, such as never visiting a place outside its opening hours</li>
       </ul>
-      <p class="links"><a href="https://github.com/dnagkoah/Loko-Project" data-vi="Code trên GitHub">Code on GitHub</a></p>
+      <p class="links"><a href="https://github.com/dnagkoah/Loko-Project" data-vi="Code trên GitHub">Code on GitHub (README in Vietnamese)</a></p>
     </article>
 
     <article class="lift" id="data">
       <h3><i class="plate p4"></i><span data-vi="Tiền xử lý dữ liệu">Data preprocessing</span></h3>
-      <p class="meta" data-vi="Làm một mình, 2026">Solo study, 2026</p>
-      <p class="lead" data-vi="Dữ liệu bẩn làm điểm số đẹp hơn thật bao nhiêu? Mình thử trên 119.390 lượt đặt phòng khách sạn và 50.000 bài đánh giá phim.">How much does messy data flatter a score? Tested on 119,390 hotel bookings and 50,000 movie reviews.</p>
-      <table class="chart bars">
-        <caption data-vi="26,8% dòng bị trùng làm F1 cao hơn thật 0,021">Duplicates, 26.8% of rows, inflated F1 by 0.021</caption>
+      <p class="meta" data-vi="Đồ án cá nhân, 2026">Solo course project, 2026</p>
+      <p class="lead" data-vi="Ba cách vô tình làm đẹp điểm số, đo trên 119.390 lượt đặt phòng khách sạn.">Three ways to fake a good score without meaning to, measured on 119,390 hotel bookings.</p>
+      <table class="chart dumb">
+        <caption data-vi="Hai lỗi đầu đẩy F1 lên bao nhiêu">How far the first two push F1 up</caption>
+        <thead><tr>
+          <th scope="col" data-vi="Lỗi">Mistake</th>
+          <th scope="col" class="axis" aria-hidden="true"><span>0.6</span><span>0.8</span><span>1.0</span></th>
+          <th scope="col"><i class="key old"></i><span data-vi="Thật">Honest</span></th>
+          <th scope="col"><i class="key new"></i><span data-vi="Ảo">Inflated</span></th>
+        </tr></thead>
         <tbody>
-          <tr style="--b:81.4"><th scope="row" data-vi="Chia ngẫu nhiên, dòng trùng nằm ở cả train lẫn test">Random split, duplicates on both sides</th><td>0.814</td></tr>
-          <tr class="me" style="--b:79.3"><th scope="row" data-vi="Chia theo nhóm, dòng trùng nằm về một phía">Grouped split, duplicates kept together</th><td>0.793</td></tr>
+          <tr style="--a:27.75;--b:71.25"><th scope="row" data-vi="Oversample trước khi chia tập">Oversampling before the split</th><td class="track" aria-hidden="true"><i></i></td><td>0.711</td><td>0.885</td></tr>
+          <tr style="--a:48.25;--b:53.5"><th scope="row" data-vi="Dòng trùng nằm ở cả train và test">Duplicates in both train and test</th><td class="track" aria-hidden="true"><i></i></td><td>0.793</td><td>0.814</td></tr>
         </tbody>
       </table>
       <ul>
-        <li data-vi="Phát hiện một cột làm lộ nhãn">Found a column that leaked the label</li>
-        <li data-vi="Tự viết Word2Vec skip-gram bằng PyTorch và kiểm định MCAR của Little">Wrote Word2Vec skip-gram in PyTorch and Little’s MCAR test from scratch</li>
+        <li data-vi="Lỗi thứ ba nặng nhất: để sót một cột lộ nhãn là model đúng 100%">The third is the worst: leave in one column that leaks the label and accuracy reads 100%</li>
+        <li data-vi="Tự viết Word2Vec skip-gram bằng PyTorch cho 50.000 bài đánh giá phim, và kiểm định MCAR của Little">Wrote Word2Vec <span class="nb">skip-gram</span> in PyTorch for 50,000 movie reviews, and Little’s MCAR test from scratch</li>
       </ul>
-      <p class="links"><a href="https://dnagkoah.github.io/dm-preprocessing/" data-vi="Đọc báo cáo">Read the report</a></p>
+      <p class="links"><a href="https://dnagkoah.github.io/dm-preprocessing/" data-vi="Đọc báo cáo">Read the report (in Vietnamese)</a><a href="https://github.com/dnagkoah/dm-preprocessing" data-vi="Code trên GitHub">Code on GitHub</a></p>
     </article>
   </div>
 </section>
 
 <section class="wrap" id="rack">
   <h2 data-vi="Giá thiết bị">Equipment rack</h2>
+  <p class="rack-key"><span data-vi="Vòng tạ cho biết mình đã dùng nó ở đâu:">Rings show where I used each one:</span>
+    <a class="k1" href="#panomix"><i class="plate p1"></i>PanoMix</a>
+    <a class="k2" href="#hirewise"><i class="plate p2"></i>HireWise</a>
+    <a class="k3" href="#loko"><i class="plate p3"></i>Loko</a>
+    <a class="k4" href="#data"><i class="plate p4"></i><span data-vi="Tiền xử lý dữ liệu">Data preprocessing</span></a></p>
   <dl class="rack">
-    <div><dt data-vi="Machine learning và training">Machine learning and training</dt><dd>PyTorch</dd><dd>Hugging Face Transformers</dd><dd>LoRA / QLoRA</dd><dd>LlamaFactory</dd><dd>scikit-learn</dd><dd>pandas</dd><dd>NumPy</dd></div>
-    <div><dt data-vi="Thị giác máy tính">Computer vision</dt><dd>Grounding DINO</dd><dd>Qwen3-VL</dd><dd>Visual grounding</dd><dd>Open-vocabulary detection</dd><dd data-vi="Phép chiếu 360°">360° projection</dd></div>
-    <div><dt data-vi="LLM và tối ưu">LLMs and optimization</dt><dd>vLLM</dd><dd>Gemini API</dd><dd>Groq API</dd><dd>MCP</dd><dd>Google OR-Tools</dd></div>
-    <div><dt data-vi="Phần mềm">Software</dt><dd>Python</dd><dd>C++</dd><dd>JavaScript</dd><dd>FastAPI</dd><dd>REST API</dd><dd>React</dd><dd>PostgreSQL</dd><dd>SQLAlchemy</dd><dd>Linux</dd><dd>Docker</dd><dd>Git</dd><dd>GitHub Actions</dd><dd>pytest</dd></div>
+    <div><dt data-vi="Machine learning và training">Machine learning and training</dt><dd data-on="1 4">PyTorch</dd><dd data-on="1">Hugging Face Transformers</dd><dd data-on="1">LoRA / QLoRA</dd><dd data-on="1">LlamaFactory</dd><dd data-on="4">scikit-learn</dd><dd data-on="1 4">pandas</dd><dd data-on="1 4">NumPy</dd></div>
+    <div><dt data-vi="Thị giác máy tính">Computer vision</dt><dd data-on="1">Grounding DINO</dd><dd data-on="1">Qwen3-VL</dd><dd data-on="1">Visual grounding</dd><dd data-on="1">Open-vocabulary detection</dd><dd data-on="1"><span data-vi="Phép chiếu 360°">360° projection</span></dd></div>
+    <div><dt data-vi="LLM và tối ưu">LLMs and optimization</dt><dd data-on="1">vLLM</dd><dd data-on="3">Gemini API</dd><dd data-on="2">Groq API</dd><dd data-on="2">MCP</dd><dd data-on="3">Google OR-Tools</dd></div>
+    <div><dt data-vi="Phần mềm">Software</dt><dd data-on="1 2 3 4">Python</dd><dd>C++</dd><dd data-on="2">JavaScript</dd><dd data-on="2 3">FastAPI</dd><dd data-on="2">REST API</dd><dd data-on="2">React</dd><dd data-on="2">PostgreSQL</dd><dd data-on="2">SQLAlchemy</dd><dd data-on="1">Linux</dd><dd data-on="2">Docker</dd><dd data-on="1 2 3 4">Git</dd><dd data-on="4">GitHub Actions</dd><dd data-on="1 3">pytest</dd></div>
   </dl>
 </section>
 
@@ -215,28 +277,43 @@
   <div class="split">
     <ol class="papers">
       <li>
-        <p class="lights" aria-hidden="true"><i></i><i></i><i></i></p>
-        <h3>Choosing, Not Localizing: Detect-then-Verify versus End-to-End Models for Language-Guided Object Search in 360-Degree Panoramas</h3>
-        <p><b>Nguyen Hoang Dang Khoa</b>, Xuan-Nam Cao</p>
+        <h3>Choosing, Not Localizing: <span class="nb">Detect-then-Verify</span> versus <span class="nb">End-to-End</span> Models for <span class="nb">Language-Guided</span> Object Search in <span class="nb">360-Degree</span> Panoramas</h3>
+        <p><b>Hoang-Dang-Khoa Nguyen</b>, Xuan-Nam Cao</p>
         <p data-vi="ICAART 2027, CORE hạng B, đã được nhận">ICAART 2027, CORE rank B, accepted</p>
+        <p class="find" data-vi="Ở bốn trên sáu bộ kiểm tra, chỗ nghẽn là chọn đúng vật chứ không phải tìm ra nó. Một model 4B không pre-train trên ảnh panorama vẫn đạt 77,0% nhờ học cách chọn.">In four of the six suites the bottleneck is choosing the right object, not finding it. A 4B model with no panoramic pre-training still reaches 77.0% by learning to choose.</p>
+        <ul class="proof">
+          <li><i></i><a href="https://github.com/dnag-koah/PanoMix" data-vi="Code và benchmark">Code and benchmark</a></li>
+          <li><i></i><a href="https://doi.org/10.5281/zenodo.25119689" data-vi="Trọng số model">Model weights</a></li>
+          <li><i></i><a href="https://github.com/dnag-koah/PanoMix/tree/main/results" data-vi="Toàn bộ file kết quả">Every result file</a></li>
+        </ul>
+        <p class="note" data-vi="Ba đèn trắng nghĩa là cả ba trọng tài công nhận lần nâng. Ở đây ai cũng kiểm tra lại được cả ba thứ trên.">Three white lights mean all three judges passed the lift. Here, anyone can check all three.</p>
+        <details><summary>BibTeX</summary><pre>@inproceedings{nguyen2027detectverify,
+  author    = {Nguyen, Hoang-Dang-Khoa and Cao, Xuan-Nam},
+  title     = {Choosing, Not Localizing: Detect-then-Verify versus End-to-End Models for Language-Guided Object Search in 360-Degree Panoramas},
+  booktitle = {Proceedings of the 19th International Conference on Agents and Artificial Intelligence (ICAART)},
+  year      = {2027}
+}</pre></details>
       </li>
       <li>
-        <h3>Detect, then Verify: A Compute-Matched Comparison of Hybrid and End-to-End Models for Language-Guided Object Search in 360-Degree Panoramas</h3>
-        <p><b>Nguyen Hoang Dang Khoa</b>, Xuan-Nam Cao</p>
+        <h3><span class="nb">Detect, then Verify:</span> A <span class="nb">Compute-Matched</span> Comparison of Hybrid and <span class="nb">End-to-End</span> Models for <span class="nb">Language-Guided</span> Object Search in <span class="nb">360-Degree</span> Panoramas</h3>
+        <p><b>Hoang-Dang-Khoa Nguyen</b>, Xuan-Nam Cao</p>
         <p data-vi="Hội nghị Khoa học lần thứ 15, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM, 2026">15th HCMUS Scientific Conference, 2026</p>
+        <p class="find" data-vi="Bản tóm tắt, viết trước, của chính nghiên cứu ở trên, cho hội nghị khoa học của trường.">An earlier, summary version of the study above, for our university’s own conference.</p>
       </li>
     </ol>
     <aside class="log">
       <h3 data-vi="Nhật ký tập">Training log</h3>
       <dl>
         <dt data-vi="Đang tập">Currently</dt>
-        <dd data-vi="Nghiên cứu tại Robotics &amp; IoT, HCMUS, từ tháng 10/2025">Research at Robotics &amp; IoT, HCMUS, since October 2025</dd>
+        <dd data-vi="Nghiên cứu cùng thầy Cao Xuân Nam ở CLB Robotics &amp; IoT, HCMUS, từ tháng 10/2025">Research with Xuan-Nam Cao at the Robotics &amp; IoT Club, HCMUS, since October 2025</dd>
         <dt data-vi="Chương trình học">Program</dt>
-        <dd data-vi="Năm 3 Khoa học máy tính, Chương trình Tăng cường Tiếng Anh, tốt nghiệp 2028">Third-year Computer Science, English-Enhanced Program, graduating 2028</dd>
+        <dd data-vi="Năm 3 Khoa học máy tính, Chương trình Tăng cường Tiếng Anh, tốt nghiệp 2028">Third-year Computer Science, <span class="nb">English-Enhanced</span> Program, graduating 2028</dd>
         <dt data-vi="Giải đấu tới">Next meet</dt>
-        <dd>ICAART 2027</dd>
+        <dd data-vi="ICAART 2027, 23 đến 25 tháng 2">ICAART 2027, 23 to 25 February</dd>
         <dt data-vi="Đỡ tạ cho người khác">Spotting others</dt>
-        <dd data-vi="Gia sư Toán và Lý, ba học sinh đã đậu đại học: hai UEH, một HCMUTE">Math and physics tutor. Three students got into university: two at UEH, one at HCMUTE</dd>
+        <dd data-vi="Dạy lập trình robot, từng hướng dẫn một đội thi đạt á quân. Gia sư Toán và Lý, ba học sinh đã đậu đại học: hai UEH, một HCMUTE">Taught robot programming and coached a competition team to second place. Math and physics tutor: three students got into university, two at UEH and one at HCMUTE</dd>
+        <dt data-vi="Tạ thật">Actual iron</dt>
+        <dd data-vi="Bench 85, squat 100, deadlift 120 kg">Bench 85, squat 100, deadlift 120 kg</dd>
       </dl>
     </aside>
   </div>
@@ -247,7 +324,7 @@
   <canvas aria-hidden="true"></canvas>
   <h2 data-vi="Cần thêm người trong team?">Need another lifter on the team?</h2>
   <p class="lead" data-vi="Mình đang tìm vị trí thực tập AI Engineer và cơ hội nghiên cứu trong lab, ở TP.HCM.">I’m looking for an AI Engineer internship and lab research, based in Ho Chi Minh City.</p>
-  <p><a class="mail" href="mailto:nhdgkhoa@gmail.com">nhdgkhoa@gmail.com</a></p>
+  <p class="reach"><a class="mail" href="mailto:nhdgkhoa@gmail.com">nhdgkhoa@gmail.com</a> <button type="button" class="btn line copy" aria-live="polite"><span data-vi="Copy email">Copy email</span><span data-vi="Đã copy">Copied</span></button></p>
   <p class="links">
     <a href="https://github.com/dnagkoah" data-vi="GitHub dự án">GitHub, projects</a>
     <a href="https://github.com/dnag-koah" data-vi="GitHub nghiên cứu">GitHub, research</a>
