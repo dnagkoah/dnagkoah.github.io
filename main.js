@@ -119,11 +119,12 @@ function above(w, h) {
   const bay = parseFloat(getComputedStyle(hero, '::before').height), foot = one('.hero-text').offsetTop + 24;
   return { size: Math.min(0.92, bay / w), by: 'w', angle: 0.55, lift: 1, x: 0.04, y: (foot - bay / 2) / h - 0.5 };
 }
+const loaded = () => document.readyState === 'complete' || new Promise(r => addEventListener('load', r, { once: true }));
 try {
+  if (phone) { await loaded(); await new Promise(r => setTimeout(r, 600)); } // ngay cả việc dò GPU cũng làm chậm lần hiện đầu tiên
   const gl = document.createElement('canvas').getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   if (!gl) throw new Error('no hardware WebGL');
-  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
-  if (phone) await new Promise(r => setTimeout(r, 600));
+  await loaded();
   const { startScene } = await import('./scene.js');
   bar = await startScene({
     gl, reduced,
