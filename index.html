@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-vi="Nguyễn Hoàng Đăng Khoa, ứng viên thực tập AI Engineer">Nguyễn Hoàng Đăng Khoa, AI Engineer intern candidate</title>
+<meta name="description" content="Computer Science student at HCMUS working on vision-language models. First author at ICAART 2027. Projects: PanoMix, HireWise, Loko.">
+<meta property="og:title" content="Nguyễn Hoàng Đăng Khoa, AI Engineer intern candidate">
+<meta property="og:description" content="Computer Science student at HCMUS. Training models and heavy lifts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dnagkoah.github.io/">
+<meta property="og:image" content="https://dnagkoah.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dnagkoah.github.io/">
+<meta name="theme-color" content="#0D0E10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23FF3B30' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-vi="Tới nội dung chính">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#hero">Đăng Khoa</a>
+  <nav aria-label="Sections">
+    <a href="#records" data-vi="Kỷ lục">Records</a>
+    <a href="#lifts" data-vi="Dự án">Projects</a>
+    <a href="#rack" data-vi="Kỹ năng">Skills</a>
+    <a href="#papers" data-vi="Bài báo">Papers</a>
+    <a href="#contact" data-vi="Liên hệ">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1>Nguyễn Hoàng <span>Đăng Khoa</span></h1>
+    <p class="role" data-vi="Ứng viên thực tập AI Engineer, sinh viên Khoa học máy tính tại HCMUS. Train model và nâng tạ nặng.">AI Engineer intern candidate, studying Computer Science at HCMUS. Training models and heavy lifts.</p>
+    <p class="cta">
+      <a class="btn" href="#lifts" data-vi="Xem dự án">View projects</a>
+      <a class="btn line" data-cv href="assets/NguyenHoangDangKhoa_CV_EN.pdf" data-vi="Tải CV (PDF)">Download CV (PDF)</a>
+    </p>
+  </div>
+  <div class="legend">
+    <p data-vi="Mỗi bánh tạ là một dự án. Kéo để xoay.">Each plate is a project. Drag to spin.</p>
+    <ul>
+      <li><a href="#panomix"><i class="plate p1"></i>PanoMix</a></li>
+      <li><a href="#hirewise"><i class="plate p2"></i>HireWise</a></li>
+      <li><a href="#loko"><i class="plate p3"></i>Loko</a></li>
+      <li><a href="#data"><i class="plate p4"></i><span data-vi="Tiền xử lý dữ liệu">Data preprocessing</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="records wrap" id="records">
+  <h2 data-vi="Kỷ lục cá nhân">Personal records</h2>
+  <dl class="board">
+    <div>
+      <dt>GPA</dt>
+      <dd class="num">9.04<small>/10</small></dd>
+      <dd class="meter" aria-hidden="true" style="--v:90.4"><i></i></dd>
+      <dd data-vi="Bảng vàng 2024–2025, top 5% sinh viên của chương trình">Honor Roll 2024–2025, top 5% of students in the program</dd>
+    </div>
+    <div>
+      <dt data-vi="Hội nghị quốc tế">International paper</dt>
+      <dd class="num">CORE B</dd>
+      <dd class="lights" aria-hidden="true"><i></i><i></i><i></i></dd>
+      <dd data-vi="Tác giả chính, được nhận tại ICAART 2027">First author, accepted at ICAART 2027</dd>
+    </div>
+    <div>
+      <dt data-vi="Độ chính xác PanoMix">PanoMix accuracy</dt>
+      <dd class="num">77.0<small>%</small></dd>
+      <dd class="meter" aria-hidden="true" style="--v:77;--old:55.1"><b></b><i></i></dd>
+      <dd data-vi="Tăng 21,9 điểm phần trăm từ mức 55,1% sau khi fine-tune bằng LoRA">Up 21.9 points from 55.1% after LoRA fine-tuning</dd>
+    </div>
+    <div>
+      <dt data-vi="Thời gian mỗi câu lệnh">Time per command</dt>
+      <dd class="num">0.98<small>s</small></dd>
+      <dd class="meter" aria-hidden="true" style="--v:28.8;--old:100"><b></b><i></i></dd>
+      <dd data-vi="Bản 8 góc nhìn, giảm từ 3,40 giây và chỉ mất 0,4 điểm chính xác">8-view version, down from 3.40 s for 0.4 points of accuracy</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="lifts" id="lifts">
+  <div class="stage" id="bar"><canvas aria-hidden="true"></canvas></div>
+  <div class="sets">
+    <h2 data-vi="Bài tập chính">Main lifts</h2>
+
+    <article class="lift" id="panomix">
+      <h3><i class="plate p1"></i>PanoMix</h3>
+      <p class="meta" data-vi="Nghiên cứu, tác giả chính, Robotics &amp; IoT, HCMUS">First-author research, Robotics &amp; IoT, HCMUS</p>
+      <p class="lead" data-vi="Đưa vào một ảnh 360° và một câu lệnh như “find the chair”. Hệ thống chỉ ra đúng vật, chỉ ra tất cả, báo không có, hoặc hỏi lại bạn muốn cái nào.">Give it a 360° photo and a command like “find the chair”. It points to the right object, points to all of them, says there is none, or asks which one you mean.</p>
+      <ol class="steps">
+        <li data-vi="LLM phân tích câu lệnh">An LLM parses the command</li>
+        <li data-vi="Cắt ảnh panorama thành 20 góc nhìn phẳng">The panorama is cut into 20 flat views</li>
+        <li data-vi="Grounding DINO đề xuất các vật có thể đúng">Grounding DINO proposes candidates</li>
+        <li data-vi="Qwen3-VL-4B, fine-tune bằng LoRA, kiểm tra từng vật">Qwen3-VL-4B, fine-tuned with LoRA, checks each one</li>
+        <li data-vi="Trả lời: một vật, tất cả, không có, hoặc hỏi lại">It answers: one, all, none, or ask back</li>
+      </ol>
+      <p data-vi="Mình xây bộ benchmark gồm 2.862 câu lệnh kiểm tra chia thành sáu nhóm, loại hơn 1.400 dòng train bị rò rỉ, rồi so sánh năm phương pháp với cùng mức tính toán: khoảng 10 giờ GPU mỗi phương pháp trên một card 16 GB.">I built the benchmark, 2,862 test commands in six suites, removed more than 1,400 leaked training rows, then compared five methods on the same compute: about 10 GPU-hours each on one 16 GB card.</p>
+
+      <table class="chart dumb">
+        <caption data-vi="Fine-tune nâng độ chính xác trung bình từ 55,1% lên 77,0%">Fine-tuning raised average accuracy from 55.1% to 77.0%</caption>
+        <thead><tr>
+          <th scope="col" data-vi="Nhóm kiểm tra">Test suite</th>
+          <td class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></td>
+          <th scope="col"><i class="key old"></i><span data-vi="Trước">Before</span></th>
+          <th scope="col"><i class="key new"></i><span data-vi="Sau">After</span></th>
+        </tr></thead>
+        <tbody>
+          <tr style="--a:82.2;--b:92.5"><th scope="row" data-vi="Chỉ có một vật như vậy">Only one such object</th><td class="track" aria-hidden="true"><i></i></td><td>82.2</td><td>92.5</td></tr>
+          <tr style="--a:79.8;--b:93.5"><th scope="row" data-vi="Quan hệ không gian">Spatial relation</th><td class="track" aria-hidden="true"><i></i></td><td>79.8</td><td>93.5</td></tr>
+          <tr style="--a:83.9;--b:87.2"><th scope="row" data-vi="Hướng so với người nhìn">Direction from the viewer</th><td class="track" aria-hidden="true"><i></i></td><td>83.9</td><td>87.2</td></tr>
+          <tr style="--a:44.3;--b:66.7"><th scope="row" data-vi="Cảnh lộn xộn, ý định">Clutter and intent</th><td class="track" aria-hidden="true"><i></i></td><td>44.3</td><td>66.7</td></tr>
+          <tr style="--a:40.4;--b:69.7"><th scope="row" data-vi="Vật không có trong ảnh">Object not there</th><td class="track" aria-hidden="true"><i></i></td><td>40.4</td><td>69.7</td></tr>
+          <tr style="--a:0;--b:52.6"><th scope="row" data-vi="Nhiều vật cùng khớp">Several matches</th><td class="track" aria-hidden="true"><i></i></td><td>0.0</td><td>52.6</td></tr>
+        </tbody>
+        <tfoot><tr style="--a:55.1;--b:77"><th scope="row" data-vi="Trung bình">Average</th><td class="track" aria-hidden="true"><i></i></td><td>55.1</td><td>77.0</td></tr></tfoot>
+      </table>
+
+      <div class="pair">
+        <table class="chart bars">
+          <caption data-vi="Hai model pre-train trên ảnh panorama vẫn cao hơn">Two models pre-trained on panoramas still score higher</caption>
+          <tbody>
+            <tr style="--b:83.7"><th scope="row">PanoWorld, 9.4B</th><td>83.7%</td></tr>
+            <tr style="--b:80.8"><th scope="row">EAGLE-360, 4B</th><td>80.8%</td></tr>
+            <tr class="me" style="--b:77"><th scope="row" data-vi="Của mình, dùng Qwen3-VL-4B">Mine, with Qwen3-VL-4B</th><td>77.0%</td></tr>
+            <tr style="--b:57"><th scope="row">HVS-3B</th><td>57.0%</td></tr>
+            <tr style="--b:40.4"><th scope="row">PanoSeeker-like</th><td>40.4%</td></tr>
+          </tbody>
+        </table>
+        <table class="chart bars">
+          <caption data-vi="Ít góc nhìn hơn: nhanh gấp 3,5 lần, mất 0,4 điểm">Fewer views: 3.5 times faster, 0.4 points lower</caption>
+          <tbody>
+            <tr style="--b:100"><th scope="row" data-vi="20 góc nhìn, đúng 77,0%">20 views, 77.0% accurate</th><td>3.40 s</td></tr>
+            <tr class="me" style="--b:28.8"><th scope="row" data-vi="8 góc nhìn, đúng 76,6%">8 views, 76.6% accurate</th><td>0.98 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="links"><a href="https://github.com/dnag-koah/PanoMix" data-vi="Code trên GitHub">Code on GitHub</a><a href="https://doi.org/10.5281/zenodo.25116896" data-vi="Bản lưu trên Zenodo">Archive on Zenodo</a><a href="https://doi.org/10.5281/zenodo.25119689" data-vi="Trọng số model">Model weights</a></p>
+    </article>
+
+    <article class="lift" id="hirewise">
+      <h3><i class="plate p2"></i>HireWise</h3>
+      <p class="meta" data-vi="Nhóm 4 người, tháng 6 đến tháng 9/2026">Team of four, June to September 2026</p>
+      <p class="lead" data-vi="Công cụ tuyển dụng đọc CV, chấm điểm theo mô tả công việc và chỉ ra bằng chứng cho từng điểm.">A recruiting tool that reads CVs, scores them against a job description and shows the evidence behind each score.</p>
+      <img src="assets/hirewise.webp" width="1440" height="800" loading="lazy" alt="HireWise dashboard with four open jobs, and the chatbot answering which positions are open" data-vi-alt="Bảng điều khiển HireWise với bốn vị trí đang tuyển, chatbot đang trả lời các vị trí đang mở">
+      <h4 data-vi="Phần mình làm">My part</h4>
+      <ul>
+        <li data-vi="LLM client dùng chung cho đọc CV, chấm điểm và tìm bằng chứng: chuyển từ Gemini sang Groq, trả về JSON, tự thử lại khi bị giới hạn lượt gọi">Shared LLM client for résumé parsing, scoring and evidence: moved it from Gemini to Groq, with JSON output and automatic retries on rate limits</li>
+        <li data-vi="MCP server đầu tiên của dự án và phần Docker">The project’s first MCP server and its Docker setup</li>
+        <li data-vi="REST API và giao diện React để rút gọn danh sách ứng viên, phân quyền admin và HR">REST APIs and React screens for shortlisting, with separate admin and HR roles</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dnagkoah/HireWise" data-vi="Code trên GitHub">Code on GitHub</a></p>
+    </article>
+
+    <article class="lift" id="loko">
+      <h3><i class="plate p3"></i>Loko</h3>
+      <p class="meta" data-vi="Nhóm 6 người, tháng 10 đến tháng 12/2025">Team of six, October to December 2025</p>
+      <p class="lead" data-vi="Ứng dụng du lịch biến thành phố, sở thích và khung giờ của bạn thành lịch trình từng ngày.">A travel planner that turns your city, interests and hours into a day-by-day route.</p>
+      <img src="assets/loko.webp" width="1440" height="650" loading="lazy" alt="Loko trip form: pick interests such as food or adventure, and set the hours of the day" data-vi-alt="Màn hình Loko chọn sở thích như ẩm thực, mạo hiểm và khung giờ hoạt động">
+      <h4 data-vi="Phần mình làm">My part</h4>
+      <ul>
+        <li data-vi="Sáu solver theo kiểu chuyến đi (mạo hiểm, lịch sử, trăng mật, giải trí đêm, chụp ảnh, nghỉ dưỡng), mô hình hoá thành bài toán định tuyến xe có khung giờ bằng Google OR-Tools">Six solvers, one per trip style (adventure, history, honeymoon, nightlife, photography, vacation), modelled as vehicle routing with time windows in Google OR-Tools</li>
+        <li data-vi="Dùng Gemini gắn nhãn địa điểm và viết mô tả hoạt động">Gemini tags for places and descriptions for activities</li>
+        <li data-vi="Unit test cho các solver, chuyển khoá bí mật sang biến môi trường">Unit tests for the solvers, and secrets moved to environment variables</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dnagkoah/Loko-Project" data-vi="Code trên GitHub">Code on GitHub</a></p>
+    </article>
+
+    <article class="lift" id="data">
+      <h3><i class="plate p4"></i><span data-vi="Tiền xử lý dữ liệu">Data preprocessing</span></h3>
+      <p class="meta" data-vi="Làm một mình, 2026">Solo study, 2026</p>
+      <p class="lead" data-vi="Dữ liệu bẩn làm điểm số đẹp hơn thật bao nhiêu? Mình thử trên 119.390 lượt đặt phòng khách sạn và 50.000 bài đánh giá phim.">How much does messy data flatter a score? Tested on 119,390 hotel bookings and 50,000 movie reviews.</p>
+      <table class="chart bars">
+        <caption data-vi="26,8% dòng bị trùng làm F1 cao hơn thật 0,021">Duplicates, 26.8% of rows, inflated F1 by 0.021</caption>
+        <tbody>
+          <tr style="--b:81.4"><th scope="row" data-vi="Chia ngẫu nhiên, dòng trùng nằm ở cả train lẫn test">Random split, duplicates on both sides</th><td>0.814</td></tr>
+          <tr class="me" style="--b:79.3"><th scope="row" data-vi="Chia theo nhóm, dòng trùng nằm về một phía">Grouped split, duplicates kept together</th><td>0.793</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li data-vi="Phát hiện một cột làm lộ nhãn">Found a column that leaked the label</li>
+        <li data-vi="Tự viết Word2Vec skip-gram bằng PyTorch và kiểm định MCAR của Little">Wrote Word2Vec skip-gram in PyTorch and Little’s MCAR test from scratch</li>
+      </ul>
+      <p class="links"><a href="https://dnagkoah.github.io/dm-preprocessing/" data-vi="Đọc báo cáo">Read the report</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="rack">
+  <h2 data-vi="Giá thiết bị">Equipment rack</h2>
+  <dl class="rack">
+    <div><dt data-vi="Machine learning và training">Machine learning and training</dt><dd>PyTorch</dd><dd>Hugging Face Transformers</dd><dd>LoRA / QLoRA</dd><dd>LlamaFactory</dd><dd>scikit-learn</dd><dd>pandas</dd><dd>NumPy</dd></div>
+    <div><dt data-vi="Thị giác máy tính">Computer vision</dt><dd>Grounding DINO</dd><dd>Qwen3-VL</dd><dd>Visual grounding</dd><dd>Open-vocabulary detection</dd><dd data-vi="Phép chiếu 360°">360° projection</dd></div>
+    <div><dt data-vi="LLM và tối ưu">LLMs and optimization</dt><dd>vLLM</dd><dd>Gemini API</dd><dd>Groq API</dd><dd>MCP</dd><dd>Google OR-Tools</dd></div>
+    <div><dt data-vi="Phần mềm">Software</dt><dd>Python</dd><dd>C++</dd><dd>JavaScript</dd><dd>FastAPI</dd><dd>REST API</dd><dd>React</dd><dd>PostgreSQL</dd><dd>SQLAlchemy</dd><dd>Linux</dd><dd>Docker</dd><dd>Git</dd><dd>GitHub Actions</dd><dd>pytest</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="papers">
+  <h2 data-vi="Bài báo">Papers</h2>
+  <div class="split">
+    <ol class="papers">
+      <li>
+        <p class="lights" aria-hidden="true"><i></i><i></i><i></i></p>
+        <h3>Choosing, Not Localizing: Detect-then-Verify versus End-to-End Models for Language-Guided Object Search in 360-Degree Panoramas</h3>
+        <p><b>Nguyen Hoang Dang Khoa</b>, Xuan-Nam Cao</p>
+        <p data-vi="ICAART 2027, CORE hạng B, đã được nhận">ICAART 2027, CORE rank B, accepted</p>
+      </li>
+      <li>
+        <h3>Detect, then Verify: A Compute-Matched Comparison of Hybrid and End-to-End Models for Language-Guided Object Search in 360-Degree Panoramas</h3>
+        <p><b>Nguyen Hoang Dang Khoa</b>, Xuan-Nam Cao</p>
+        <p data-vi="Hội nghị Khoa học lần thứ 15, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM, 2026">15th HCMUS Scientific Conference, 2026</p>
+      </li>
+    </ol>
+    <aside class="log">
+      <h3 data-vi="Nhật ký tập">Training log</h3>
+      <dl>
+        <dt data-vi="Đang tập">Currently</dt>
+        <dd data-vi="Nghiên cứu tại Robotics &amp; IoT, HCMUS, từ tháng 10/2025">Research at Robotics &amp; IoT, HCMUS, since October 2025</dd>
+        <dt data-vi="Chương trình học">Program</dt>
+        <dd data-vi="Năm 3 Khoa học máy tính, Chương trình Tăng cường Tiếng Anh, tốt nghiệp 2028">Third-year Computer Science, English-Enhanced Program, graduating 2028</dd>
+        <dt data-vi="Giải đấu tới">Next meet</dt>
+        <dd>ICAART 2027</dd>
+        <dt data-vi="Đỡ tạ cho người khác">Spotting others</dt>
+        <dd data-vi="Gia sư Toán và Lý, ba học sinh đã đậu đại học: hai UEH, một HCMUTE">Math and physics tutor. Three students got into university: two at UEH, one at HCMUTE</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="wrap" id="contact">
+  <canvas aria-hidden="true"></canvas>
+  <h2 data-vi="Cần thêm người trong team?">Need another lifter on the team?</h2>
+  <p class="lead" data-vi="Mình đang tìm vị trí thực tập AI Engineer và cơ hội nghiên cứu trong lab, ở TP.HCM.">I’m looking for an AI Engineer internship and lab research, based in Ho Chi Minh City.</p>
+  <p><a class="mail" href="mailto:nhdgkhoa@gmail.com">nhdgkhoa@gmail.com</a></p>
+  <p class="links">
+    <a href="https://github.com/dnagkoah" data-vi="GitHub dự án">GitHub, projects</a>
+    <a href="https://github.com/dnag-koah" data-vi="GitHub nghiên cứu">GitHub, research</a>
+    <a href="https://orcid.org/0009-0004-5969-5158">ORCID</a>
+    <a href="assets/NguyenHoangDangKhoa_CV_EN.pdf" data-vi="CV tiếng Anh">CV in English</a>
+    <a href="assets/NguyenHoangDangKhoa_CV_VI.pdf" data-vi="CV tiếng Việt">CV in Vietnamese</a>
+  </p>
+</footer>
+</body>
+</html>
