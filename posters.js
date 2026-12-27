@@ -105,10 +105,11 @@ async function open() {
   }
   g.linkProgram(prog); if (!g.getProgramParameter(prog, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(prog));
   g.useProgram(prog); at = Object.fromEntries(['disc', 'eye', 'lit', 'dim'].map(n => [n, g.getUniformLocation(prog, n)]));
-  photos.forEach((photo, i) => {
+  for (const [i, photo] of photos.entries()) {
+    await new Promise(requestAnimationFrame);   // mỗi ảnh một khung hình: nạp cả hai cùng lúc thì trang khựng lại đúng lúc bánh tạ đang lăn
     g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, photo); photo.close();
     for (const [k, v] of [['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR'], ['WRAP_T', 'CLAMP_TO_EDGE']]) g.texParameteri(g.TEXTURE_2D, g['TEXTURE_' + k], g[v]);
-  });
+  }
   g.uniform1i(g.getUniformLocation(prog, 'band'), 1);
   gl = g; measure();
 }
