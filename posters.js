@@ -126,7 +126,7 @@ function measure() {
   for (const r of posters) {
     const W = r.pin.clientWidth, H = r.pin.clientHeight, s = r.disc.offsetWidth, to = { x: r.disc.offsetLeft + s / 2, y: r.disc.offsetTop + s / 2, s };   // chỗ bánh tạ nằm khi đã mở, do CSS xếp
     const base = r.under.offsetTop, D = Math.min(W * (W < H * 1.3 ? 0.78 : 0.36), base - 70);   // đứng trên sàn mà không chạm menu
-    Object.assign(r, { W, H, D, to, base, rest: -Math.max(0.62, (W - to.x) / s) * D });   // lăn ra xa vừa đủ để lúc máy quay đuổi theo, cái tên trượt hẳn khỏi khung
+    Object.assign(r, { W, H, D, to, base, end: r.el.offsetHeight / H - 0.15, rest: -Math.max(0.62, (W - to.x) / s) * D });   // lăn ra xa vừa đủ để lúc máy quay đuổi theo, cái tên trượt hẳn khỏi khung
   }
   deep = canvas.clientHeight;
   const dpr = Math.min(devicePixelRatio, 1.5), w = Math.round(canvas.clientWidth * dpr), h = Math.round(deep * dpr);
@@ -148,7 +148,8 @@ function draw(r) {
   r.floor.style.transform = `scaleY(${Math.max(0, 1 - (y + s / 2) / H)})`;
   r.disc.style.transform = `translate(${x - to.x}px, ${y - to.y}px) scale(${s / to.s})`;
   r.tell.style.opacity = dive ? part(u, OUT + 0.35, OUT + 0.5) : part(u, 1.95, 2.1);
-  const t = part(u, 1.85, 2.4); r.pin.style.setProperty('--t', t); if (r.hub) r.hub.textContent = r.count(t);
+  const t = part(u, 2.25, r.end); r.pin.style.setProperty('--t', t); if (r.hub) r.hub.textContent = r.count(t);   // bánh đứng yên, chữ hiện đủ rồi mặt số mới chạy
+  r.pin.style.setProperty('--face', part(u, 1.8, 2));
   if (dive) room(r, pan, into, x, y, s);
   r.pin.style.opacity = 1;
 }

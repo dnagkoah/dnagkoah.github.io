@@ -147,7 +147,7 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .roll { --wall: #F2F3F5; --ink: #0D0E10; --floor: color-mix(in srgb, var(--wall) 88%, #0D0E10); --y: 68%;
   position: relative; z-index: 1; width: 100vw; margin-left: calc(-40vw - 24px); color: var(--ink); background: var(--floor); }
 .r2 { --wall: #949BA4; } .r3 { --wall: #C9CED6; } .r4 { --wall: #59616B; --ink: #F2F3F5; } .r5 { --wall: #262930; --ink: #F2F3F5; }
-.pin { --t: 1; position: relative; overflow-x: clip; background: var(--wall); }
+.pin { --t: 1; --face: 1; position: relative; overflow-x: clip; background: var(--wall); }
 .name { font-size: min(var(--fs), 72svh); line-height: 1; padding: clamp(90px, 11vw, 170px) 4vw 0; margin-bottom: -.1em; text-transform: uppercase; white-space: nowrap; letter-spacing: -.02em; }
 .r1 { --fs: 28.4vw; } .r2 { --fs: 27vw; } .r3 { --fs: 50vw; } .r4 { --fs: 23.8vw; } .r5 { --fs: 24vw; } :lang(vi) .r5 { --fs: 23vw; }
 .under { display: flex; justify-content: space-between; gap: 8px 40px; padding: clamp(18px, 3.4vh, 36px) var(--pad); background: var(--floor); }
@@ -159,7 +159,7 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .iron { position: absolute; inset: 0; container-type: size; }
 .iron img { position: absolute; inset: 0; height: 100%; border: 0; border-radius: 0; }
 .hub { position: absolute; inset: 0; display: grid; place-items: center; font: 700 6cqw/1 var(--mono); letter-spacing: -.06em; }   /* con số nằm trong lỗ bánh tạ */
-.disc :is(svg, .hub) { opacity: calc(var(--t) * 8); }   /* lúc còn lăn thì mặt bánh để trơn */
+.disc :is(svg, .hub) { opacity: var(--face); }   /* lúc còn lăn thì mặt bánh để trơn */
 .disc svg { position: absolute; inset: 0; overflow: visible; fill: none; text-anchor: middle; font: 800 15px var(--head); } .disc text { dominant-baseline: central; }
 .tell .big { font: 800 clamp(1.7rem, 2.9vw, 2.8rem)/1.15 var(--head); text-wrap: balance; }
 .parts { margin-top: clamp(14px, 3vh, 32px); font-weight: 500; font-size: clamp(1rem, 1.35vw, 1.4rem); }
@@ -184,6 +184,7 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 
 .floor, .room { display: none; }
 .flow .roll { height: 250svh; } .flow.dive .r1 { height: 545svh; }   /* khớp với các mốc trong posters.js */
+.flow .r2 { height: 300svh; } .flow :is(.r3, .r4) { height: 360svh; } .flow .r5 { height: 290svh; }   /* cao hơn thì mặt số chạy chậm hơn: đồng hồ của Loko và Pomodoro cần nhiều chỗ nhất */
 .flow .pin { position: sticky; top: 0; height: 100svh; opacity: 0; }   /* posters.js vẽ xong lần đầu mới cho hiện; vẫn tìm được bằng Ctrl+F và trình đọc màn hình */
 .flow :is(.wall, .opened, .floor, .room) { position: absolute; inset: 0; }
 .flow .floor { display: block; background: var(--floor); transform-origin: 0 100%; } .flow :is(.floor, .wall, .disc, .ink) { will-change: transform; } .flow .wall { transform-origin: 0 0; }
