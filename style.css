@@ -126,10 +126,6 @@ h1 span { display: block; }
 .sets h2 { margin-bottom: 24px; }
 .creed { font-size: clamp(1.15rem, 1.5vw, 1.375rem); line-height: 1.55; color: var(--muted); max-width: 34em; margin-bottom: clamp(64px, 8vw, 110px); }
 .creed b { display: block; font: 800 clamp(1.7rem, 2.6vw, 2.4rem)/1.15 var(--head); color: var(--text); margin-bottom: 8px; }
-.lift + .lift { margin-top: clamp(110px, 15vw, 210px); }
-.lift h3 { font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1.05; display: flex; align-items: center; gap: .3em; }
-.lift h3 .plate { width: .62em; height: .62em; border-width: .19em; }
-.meta { color: var(--muted); margin: 8px 0 22px; }
 .lift > p:not([class]) { max-width: 42em; margin-top: 20px; }
 .lift .chart ~ p:not([class]) { margin-top: 28px; } .lift p:not([class]) + p:not([class]) { margin-top: 16px; }
 .lift .links { margin-top: 28px; }
@@ -145,9 +141,70 @@ h1 span { display: block; }
 figure { display: grid; grid-template-columns: minmax(0, 566px) minmax(150px, 1fr); gap: 14px 24px; align-items: end; margin-top: 32px; }
 figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 
-/* Trò chơi: làm robot trong phòng gym 360° */
-.play { margin-top: 60px; }
-.play > .intro, .js .play .say, .play > .view, .play > .answers, .play > .credit { grid-column: 1 / -1; }
+/* Màn mở của từng dự án. Dáng mặc định là áp phích đứng yên, đủ chữ (không có JS, hoặc người xem tắt chuyển động).
+   Có .flow thì posters.js cho bánh tạ lăn vào để lại cái tên, máy quay đuổi theo, rồi bánh tạ mở ra. */
+.sets > article { scroll-margin-top: -88px; } .flow .sets > article { scroll-margin-top: calc(-50svh - 88px); }
+.sets > article + article { margin-top: clamp(90px, 11vw, 160px); }
+.roll { --wall: #F2F3F5; --ink: #0D0E10; --floor: color-mix(in srgb, var(--wall) 88%, #0D0E10); --y: 68%;
+  position: relative; z-index: 1; width: 100vw; margin: 0 0 clamp(56px, 7vw, 110px) calc(-40vw - 24px); color: var(--ink); background: var(--floor); }
+.r2 { --wall: #949BA4; } .r3 { --wall: #C9CED6; } .r4 { --wall: #262930; --ink: #F2F3F5; }
+.pin { --t: 1; position: relative; overflow-x: clip; background: var(--wall); }
+.name { font-size: min(var(--fs), 72svh); line-height: 1; padding: clamp(90px, 11vw, 170px) 4vw 0; margin-bottom: -.1em; text-transform: uppercase; white-space: nowrap; letter-spacing: -.02em; }
+.r1 { --fs: 28.4vw; } .r2 { --fs: 27vw; } .r3 { --fs: 50vw; } .r4 { --fs: 24vw; } :lang(vi) .r4 { --fs: 23vw; }
+.under { display: flex; justify-content: space-between; gap: 8px 40px; padding: clamp(18px, 3.4vh, 36px) var(--pad); background: var(--floor); }
+.under .lead { font: 600 clamp(1.4rem, max(2.3vw, 2.7svh), 2.3rem)/1.18 var(--head); max-width: 26em; }
+.under .meta { color: inherit; font-weight: 500; margin: .3em 0 0; max-width: 16em; text-align: right; }
+.opened { display: grid; grid-template-columns: min(74svh, 46vw, 100svh - 150px) minmax(0, 1fr); align-items: center; gap: 5vw; padding: 84px var(--pad) 40px; }
+.disc { position: relative; aspect-ratio: 1; }
+.disc::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: -3.5%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(13 14 16 / .5), transparent); }
+.iron { position: absolute; inset: 0; container-type: size; }
+.iron img { position: absolute; inset: 0; height: 100%; border: 0; border-radius: 0; }
+.hub { position: absolute; inset: 0; display: grid; place-items: center; font: 700 6cqw/1 var(--mono); letter-spacing: -.06em; }   /* con số nằm trong lỗ bánh tạ */
+.disc :is(svg, .hub) { opacity: calc(var(--t) * 8); }   /* lúc còn lăn thì mặt bánh để trơn */
+.disc svg { position: absolute; inset: 0; overflow: visible; fill: none; text-anchor: middle; font: 800 15px var(--head); } .disc text { dominant-baseline: central; }
+.tell .big { font: 800 clamp(1.7rem, 2.9vw, 2.8rem)/1.15 var(--head); text-wrap: balance; }
+.parts { margin-top: clamp(14px, 3vh, 32px); font-weight: 500; font-size: clamp(1rem, 1.35vw, 1.4rem); }
+.parts li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); opacity: calc(.62 + .38 * var(--on)); }
+.parts b { font-family: var(--mono); }
+/* HireWise: sáu trọng số sáng lần lượt */
+.r2 :is(g, li) { --on: clamp(0, var(--t) * 8 - var(--i) - .4, 1); }
+.r2 circle { stroke: #F2F3F5; stroke-width: 31; stroke-opacity: calc(.1 + .86 * var(--on)); } .r2 text { fill: color-mix(in srgb, #0D0E10 calc(var(--on) * 100%), #949BA4); }
+/* Loko: kim chạy từ 8:00 tới 22:00, tới giờ của kiểu nào thì kiểu đó sáng */
+.r3 .pin { --h: calc(8 + 14 * var(--t)); } .r3 :is(circle, li) { --on: clamp(0, min(var(--h) - var(--a), var(--b) - var(--h)) * 12 + 1, 1); }
+.r3 .hub { font-size: 5cqw; } .r3 svg { font-size: 8px; } .r3 text { fill: #F2F3F5; }
+.r3 circle { stroke: #F2F3F5; stroke-width: 3.7; stroke-opacity: calc(.22 + .78 * var(--on)); }
+.r3 line { stroke: var(--red); stroke-width: 1.8; rotate: calc(var(--t) * 298.8deg); }
+.r3 .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } .r3 .parts li { justify-content: start; align-items: center; }
+.r3 .parts li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), transparent); }
+/* Data: vòng đỏ là điểm ảo 0,885, bánh tạ xẹp về điểm thật 0,711, đường kính vẽ đúng tỉ lệ */
+.r4 .iron { scale: calc(1 - .1966 * var(--t) * var(--t) * (3 - 2 * var(--t))); transform-origin: 50% 100%; } .r4 .hub { font-size: 7cqw; }
+.r4 svg { font-size: 19px; } .r4 circle { stroke: var(--red); stroke-width: 1.2; } .r4 text { fill: var(--red); opacity: calc(var(--t) * 5 - 3); }   /* bánh xẹp đủ chỗ rồi mới hiện số */
+
+.floor, .room { display: none; }
+.flow .roll { height: 250svh; } .flow.dive .r1 { height: 545svh; }   /* khớp với các mốc trong posters.js */
+.flow .pin { position: sticky; top: 0; height: 100svh; opacity: 0; }   /* posters.js vẽ xong lần đầu mới cho hiện; vẫn tìm được bằng Ctrl+F và trình đọc màn hình */
+.flow :is(.wall, .opened, .floor, .room) { position: absolute; inset: 0; }
+.flow .floor { display: block; background: var(--floor); transform-origin: 0 100%; } .flow :is(.floor, .wall, .disc, .ink) { will-change: transform; } .flow .wall { transform-origin: 0 0; }
+.flow .name { position: absolute; left: 0; width: 100%; bottom: calc(100% - var(--y)); padding-block: 0; } .flow .under { position: absolute; inset: var(--y) 0 auto; background: none; }
+/* Trong phòng 360°. Căn phòng dài thêm một đoạn dưới đáy, che khoảng hở lúc thanh địa chỉ của điện thoại thu lại. */
+.js.dive .play { display: none; } .dive .room { --more: calc(100lvh - 100svh); display: block; bottom: calc(-1 * var(--more)); color: var(--text); pointer-events: none; }
+.room canvas { width: 100%; height: 100%; display: block; } .pin.in > :not(.room) { opacity: 0; }
+.caps, .steps, .compass { position: absolute; opacity: var(--in, 0); }
+.caps { inset: auto 0 0; height: 50%; background: linear-gradient(transparent, rgb(13 14 16 / .88) 72%); }
+.caps li { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(var(--more) + clamp(52px, 8vh, 84px)); opacity: 0; }
+.caps .say { margin: 0; font: 800 clamp(2.4rem, 6.4vw, 6rem)/1 var(--head); }
+.ans { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 40px; margin-top: 14px; font-size: clamp(1.1rem, 1.6vw, 1.45rem); min-height: 2.1em; }
+.score { display: inline-flex; align-items: baseline; gap: 14px; font-size: 1rem; color: #C9CED6; } .gain { color: var(--text); font: 700 clamp(1.5rem, 2.8vw, 2.6rem)/1 var(--mono); letter-spacing: -.05em; white-space: nowrap; }
+.steps { top: 84px; left: var(--pad); display: flex; gap: 8px; padding: 9px 11px; border-radius: 4px; background: rgb(13 14 16 / .7); }
+.steps i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #949BA4; } .steps .good { background: #fff; border-color: #fff; }
+.boxes .box { left: 0; top: 0; display: none; } .boxes.on .up { display: block; }
+.compass { inset: auto 0 var(--more); z-index: 1; height: 22px; background: linear-gradient(var(--red), var(--red)) 50% 0 / 3px 100% no-repeat,
+  repeating-linear-gradient(90deg, rgb(255 255 255 / .8) 0 1.5px, transparent 1.5px calc(var(--deg) * 30)) var(--x) 100% / calc(var(--deg) * 360) 14px repeat-x,
+  repeating-linear-gradient(90deg, rgb(255 255 255 / .4) 0 1px, transparent 1px calc(var(--deg) * 5)) var(--x) 100% / calc(var(--deg) * 360) 7px repeat-x; }
+.covered .stage canvas { translate: 0 -300vh; }   /* màn mở che kín thì đưa thanh tạ 3D ra khỏi khung, để nó khỏi vẽ */
+
+/* Trò chơi: làm robot trong phòng gym 360°. Dành cho máy không mở được căn phòng ở trên. */
+.play > .intro, .js .play .say, .play > .view, .play > .answers { grid-column: 1 / -1; }
 .js .play { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; }
 .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; }
 .intro h4 { margin: 0; font: 800 clamp(1.7rem, 2.6vw, 2.4rem)/1.15 var(--head); }
@@ -155,7 +212,7 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .tally { display: flex; gap: 8px; }
 .tally i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--steel); transition: background .2s ease-out, border-color .2s ease-out; }
 .tally .good { background: #fff; border-color: #fff; } .tally .bad { background: var(--red); border-color: var(--red); }
-.say { font: 600 clamp(1.7rem, 2.6vw, 2.4rem)/1.15 var(--head); margin: 26px 0 14px; }
+.play .say { font: 600 clamp(1.7rem, 2.6vw, 2.4rem)/1.15 var(--head); margin: 26px 0 14px; }
 .js .rounds, .js .rounds .now { display: contents; }
 .js .rounds li { display: none; }
 .view { order: 1; position: relative; width: calc(60vw - 24px); }
@@ -190,7 +247,7 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .js .play:not(.done) .out { visibility: hidden; }
 .next { order: 3; grid-area: auto / 2 / span 2; align-self: start; margin-top: 18px; }
 .play.last .more, .play:not(.last) .again { display: none; }
-.credit { order: 5; color: var(--muted); font-size: .875rem; line-height: 1.55; max-width: 48em; margin-top: 8px; }
+.credit { color: var(--muted); font-size: .875rem; line-height: 1.55; max-width: 48em; margin-top: 8px; }
 :root:not(.js) :is(.lang, .answers, .verdict, .tally, .judge, .copy) { display: none; }
 :root:not(.js) .play { display: flex; flex-direction: column; } :root:not(.js) .rounds { order: 2; } :root:not(.js) .view { margin-top: 20px; }
 
@@ -327,6 +384,9 @@ footer.wrap canvas { position: absolute; right: 0; top: 0; width: 56%; height: 1
 
   .lifts { display: block; } .stage, .wide { display: none; }
   .sets { padding-left: var(--pad); } .sets::before { left: var(--pad); }
+  .roll { margin-left: calc(-1 * var(--pad)); } .opened { padding: 64px var(--pad) calc(74px + env(safe-area-inset-bottom)); }
+  .steps { top: 68px; } .compass { bottom: calc(var(--more) + 62px + env(safe-area-inset-bottom)); }
+  .caps { height: 62%; } .caps li { bottom: calc(var(--more) + 96px + env(safe-area-inset-bottom)); }
   .view { width: 100vw; margin-left: calc(-1 * var(--pad)); } .strip { height: clamp(180px, 32vh, 440px); }
   .split { grid-template-columns: 1fr; }
   .rack > div { --tag: 0px; padding-top: 24px; } .rack dt { position: static; width: 100%; font-size: 1.5rem; }
@@ -340,7 +400,14 @@ footer.wrap canvas { position: absolute; right: 0; top: 0; width: 56%; height: 1
   .hero-text { isolation: isolate; }
   .hero-text::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--pad)) -50svh; background: linear-gradient(transparent, rgb(13 14 16 / .8) 110px); }
   h1 { font-size: min(13.5vw, 13vh); }
+  .roll { --y: 58%; } .under { flex-direction: column; } .under .meta { text-align: left; max-width: none; margin: 0; }
+  .opened { grid-template-columns: 1fr; align-content: safe center; justify-items: center; gap: clamp(12px, 3svh, 26px); padding-top: 74px; } .disc { width: min(86vw, 40svh, 100svh - 345px); } .tell { width: 100%; }
 }
+@media (max-aspect-ratio: 13/10), (max-height: 480px) {
+  .tell .big { font-size: clamp(1.3rem, min(4.2svh, 6.6vw), 2.6rem); }
+  .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 12px; font-size: clamp(.85rem, min(3.7vw, 3.4svh), 1.15rem); } .parts li { padding: clamp(4px, 1.1svh, 10px) 0; line-height: 1.4; }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 13/10) { .roll { --y: 52%; } .name { font-size: min(var(--fs), 46svh); } }   /* điện thoại xoay ngang */
 /* Điện thoại dọc: ảnh tĩnh hiện trước, thanh tạ 3D nạp xong thì thay vào. */
 @media (max-width: 560px) and (max-aspect-ratio: 13/10) {
   .hero { min-height: 540px; }

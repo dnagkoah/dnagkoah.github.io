@@ -1,3 +1,4 @@
+import { SEE } from './posters.js';
 const root = document.documentElement;
 const one = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5,7 +6,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Tiếng Anh nằm sẵn trong HTML, tiếng Việt nằm trong data-vi (nội dung) và data-vi-<thuộc tính> của từng thẻ.
 const texts = all('[data-vi]').map(el => ({ el, en: el.innerHTML, vi: el.dataset.vi }));
 // Số trong thẻ và bảng: bản tiếng Việt dùng dấu phẩy thập phân.
-for (const el of all('.num:not([data-vi]), .dumb td, .cross td, .axis span'))
+for (const el of all('.num:not([data-vi]), .dumb td, .cross td, .axis span, .hub'))
   if (/\d\.\d/.test(el.innerHTML) && !el.querySelector('[style]')) texts.push({ el, en: el.innerHTML, vi: el.innerHTML.replace(/(\d)\.(\d)/g, '$1,$2') });
 const attrs = ['alt', 'href', 'aria-label'].flatMap(name =>
   all(`[data-vi-${name}]`).map(el => ({ el, name, en: el.getAttribute(name), vi: el.getAttribute(`data-vi-${name}`) })));
@@ -53,15 +54,6 @@ copy.addEventListener('click', async () => {
 });
 
 // ---- Làm robot trong phòng gym 360° ----
-// Khung vật đánh dấu tay trên ảnh gốc 8192×4096, đổi sang % của dải ảnh: [x, y, rộng, cao].
-const SEE = {
-  one: [[72.28, 40.2, 2.72, 8.4]],
-  ask: [[3.61, 51.6, 2.12, 7.6], [10.05, 50.9, 1.6, 8.3], [15.93, 49.6, 2.98, 10.6], [34.52, 37.3, 2.36, 12.5], [44.49, 33.4, 4.53, 14.3], [57.03, 37.7, 2.64, 12.9]],
-  none: [[7.1, 47.5, 2.2, 23.5], [8.15, 57.8, 2.06, 15.1], [10.08, 58.1, 2.21, 13.8]],
-  all: [[24.91, 56.8, .82, 3.7], [25.73, 56.6, .79, 3.8], [26.51, 56.6, .78, 3.7], [27.28, 56.5, .77, 3.7], [27.99, 56.6, .73, 3.6], [28.71, 56.6, .71, 3.6],
-    [25.76, 62.2, .82, 3.8], [27.28, 62.1, .83, 4.1], [25.74, 67.2, .81, 4.1], [26.55, 67.2, .76, 3.9], [27.86, 66.9, .71, 3.7],
-    [66.06, 57.6, .49, 2.5], [66.54, 57.4, .33, 2.3], [66.83, 57.4, .39, 2], [66.08, 60.6, .48, 2.4], [66.8, 60.1, .43, 2]],
-};
 const AIM = { one: 73.6, ask: 47, none: 10, all: 27 }; // xoay tới đâu (%) khi hiện đáp án
 const MARKS = { one: [73.6], ask: [4.7, 10.9, 17.4, 35.7, 46.8, 58.4], none: [], all: [27.3, 66.5] };
 
@@ -142,9 +134,9 @@ try {
   bar.load(0, bar.total, phone ? null : 0.28);
   requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('live')));
   const lifts = all('.lift');
-  // Dự án nào đã lên quá 60% màn hình thì bánh của nó nằm trên thanh. Theo dõi cả vùng 60% đó, để nhảy tới đâu cũng đếm đúng.
-  const loadLifts = () => bar.load(1, lifts.filter(a => a.getBoundingClientRect().top <= innerHeight * 0.6).length);
-  const onLine = new IntersectionObserver(loadLifts, { rootMargin: '0px 0px -40% 0px' });
+  // Màn mở vừa cuộn đi thì bánh của dự án đó trượt lên thanh. Theo dõi cả vùng phía trên vạch, để nhảy tới đâu cũng đếm đúng.
+  const loadLifts = () => bar.load(1, lifts.filter(a => a.getBoundingClientRect().top <= innerHeight * 0.5).length);
+  const onLine = new IntersectionObserver(loadLifts, { rootMargin: '99999px 0px -50% 0px' });
   lifts.forEach(a => onLine.observe(a));
   new IntersectionObserver(([e]) => bar.load(2, e.isIntersecting ? bar.total : 0, 0.2), { threshold: 0.35 }).observe(one('footer'));
   look();
