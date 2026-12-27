@@ -19,6 +19,7 @@ export const SEE = {
 const HUB = [null,
   t => [0, 35, 60, 75, 85, 95, 100][cl(Math.floor(t * 8 + 0.1), 0, 6)],
   t => { const h = Math.round(16 + 28 * t) / 2; return `${Math.floor(h)}:${h % 1 ? '30' : '00'}`; },
+  t => { const s = Math.round(1500 * (1 - cl(t * 1.25))); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; },
   t => { const f1 = (0.885 - 0.174 * ease(t)).toFixed(3); return root.lang === 'vi' ? f1.replace('.', ',') : f1; }];
 
 const posters = [...document.querySelectorAll('.roll')].map((el, i) => {

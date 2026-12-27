@@ -61,7 +61,8 @@
       <li><a href="#panomix"><i class="plate p1"></i>PanoMix</a></li>
       <li><a href="#hirewise"><i class="plate p2"></i>HireWise</a></li>
       <li><a href="#loko"><i class="plate p3"></i>Loko</a></li>
-      <li><a href="#data"><i class="plate p4"></i><span data-vi="Tiền xử lý dữ liệu">Data preprocessing</span></a></li>
+      <li><a href="#pomodoro"><i class="plate p4"></i>Pomodoro</a></li>
+      <li><a href="#data"><i class="plate p5"></i><span data-vi="Tiền xử lý dữ liệu">Data preprocessing</span></a></li>
     </ul>
   </div>
 </section>
@@ -101,7 +102,7 @@
     <div class="bare">
       <div class="stage" id="bar"><canvas aria-hidden="true"></canvas></div>
       <h2 data-vi="Bài tập chính">Main lifts</h2>
-      <p class="creed" data-vi="PanoMix hỏi lại thay vì đoán bừa. HireWise đưa bằng chứng cho từng điểm. Đồ án dữ liệu đo xem dữ liệu bẩn thổi phồng điểm số bao nhiêu.">PanoMix asks instead of guessing. HireWise shows the evidence for each score. The data study measures how far dirty data inflates one.</p>
+      <p class="creed" data-vi="PanoMix hỏi lại thay vì đoán bừa. HireWise đưa bằng chứng cho từng điểm. Pomodoro không để mất phiên học khi rớt WiFi. Đồ án dữ liệu đo xem dữ liệu bẩn thổi phồng điểm số bao nhiêu.">PanoMix asks instead of guessing. HireWise shows the evidence for each score. Pomodoro keeps your study session when the Wi-Fi drops. The data study measures how far dirty data inflates a score.</p>
     </div>
 
     <article id="panomix">
@@ -322,8 +323,58 @@
       </div>
     </article>
 
-    <article id="data">
+    <article id="pomodoro">
       <div class="roll r4"><div class="pin">
+        <i class="floor" aria-hidden="true"></i>
+        <div class="wall">
+          <h3 class="name">Pomodoro</h3>
+          <div class="under">
+            <p class="lead" data-vi="Đồng hồ học tập chạy ESP32, hiện từng phiên học lên web ngay lúc đang học rồi lưu vào database trên cloud.">A study timer on an ESP32 that shows every session live on the web and saves it to a cloud database.</p>
+            <p class="meta" data-vi="Nhóm 2 người, tháng 11 đến tháng 12/2026">Team of two, November to December 2026</p>
+          </div>
+        </div>
+        <div class="opened">
+          <div class="disc" aria-hidden="true">
+            <div class="iron"><img src="assets/d4.webp" width="1000" height="1000" loading="lazy" alt="" draggable="false"><img class="ink" src="assets/t4.webp" width="1000" height="1000" loading="lazy" alt="" draggable="false"><b class="hub">0:00</b></div>
+            <svg viewBox="-100 -100 200 200"><path d="M0-62A62 62 0 1 1-36.44 50.16" pathLength="15"/><path d="M-36.44 50.16A62 62 0 0 1 0-62" pathLength="10"/></svg>
+          </div>
+          <div class="tell">
+            <p class="big" data-vi="Rớt WiFi giữa phiên học, bản ghi vẫn về tới nơi và chỉ lưu một lần.">Wi-Fi drops mid-session. The record still arrives, and is stored once.</p>
+            <ol class="parts">
+              <li style="--a:0"><span data-vi="Bấm nút, bắt đầu học">Timer starts</span> <b>25:00</b></li>
+              <li style="--a:.48"><span data-vi="Mất WiFi, đồng hồ vẫn chạy">Wi-Fi drops, timer keeps going</span> <b>10:00</b></li>
+              <li style="--a:.8"><span data-vi="Hết giờ, bản ghi chờ trong máy">Time’s up, record waits on the device</span> <b>0:00</b></li>
+              <li style="--a:.92"><span data-vi="Có WiFi lại, gửi tới khi lưu xong">Wi-Fi is back, resent until confirmed</span> <b data-vi="1 dòng">1 row</b></li>
+            </ol>
+          </div>
+        </div>
+      </div></div>
+      <div class="lift">
+      <table class="chart trial">
+        <caption data-vi="Cố tình làm khó nó, 28/11/2026">Trying to break it, 28 November 2026</caption>
+        <thead><tr><th scope="col" data-vi="Mình thử">What I did</th><th scope="col" data-vi="Kết quả">What happened</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-vi="Gửi cùng một bản ghi ba lần">Sent the same session record three times</th><td data-vi="Database chỉ có một dòng">One row in the database</td></tr>
+          <tr><th scope="row" data-vi="Tắt WiFi tới hết phiên học">Turned Wi-Fi off until the session ended</th><td data-vi="Bật lại trong vòng 30 giây là lưu xong, không bị trùng">Saved within 30 seconds of reconnecting, no duplicate</td></tr>
+          <tr><th scope="row" data-vi="Che cảm biến ánh sáng khi đang học">Covered the light sensor while studying</th><td data-vi="Nhắc một lần sau khoảng 30 giây, che thêm hai phút cũng không nhắc lại">One reminder after about 30 seconds, no repeat in the next two minutes</td></tr>
+          <tr><th scope="row" data-vi="Học xong khi bật Telegram, rồi khi tắt">Finished a session with Telegram on, then off</th><td data-vi="Bật thì nhận đúng một tin, tắt thì không nhận">Exactly one message, then none</td></tr>
+        </tbody>
+      </table>
+      <p data-vi="Chỗ còn thiếu: hàng đợi nằm trong RAM, nên rút điện là mất những phiên chưa gửi.">Known gap: the queue sits in RAM, so pulling the plug loses any session that has not been sent yet.</p>
+      <h4 data-vi="Phần mình làm">My part</h4>
+      <ul>
+        <li data-vi="Sáu trong mười một chức năng: đồng hồ, cài WiFi, núm xoay, cảm biến ánh sáng, Telegram và lưu dữ liệu. Bạn cùng nhóm làm màn OLED, còi, biểu đồ, email tuần và xếp lịch bằng AI">Six of the eleven features: the timer, Wi-Fi setup, knob, light sensor, Telegram and storage. My teammate built the OLED screen, buzzer, charts, weekly email and AI scheduling</li>
+        <li><span data-vi="Firmware ESP32 bằng C++: một nút lo cả học, nghỉ và tạm dừng, web đổi theo trong chưa tới 2 giây">ESP32 firmware in C++: one button runs study, break and pause, and the web dashboard follows in under two seconds</span> <a class="sha" href="https://github.com/Phat-1233/VLCNTT/commit/5033d39">5033d39</a></li>
+        <li><span data-vi="Hàng đợi gửi bù: giữ tối đa mười phiên trong máy tới khi database xác nhận, khóa duy nhất chặn dòng trùng">The resend queue: up to ten sessions wait on the device until the database confirms them, and a unique key blocks duplicates</span> <a class="sha" href="https://github.com/Phat-1233/VLCNTT/commit/abab55c">abab55c</a></li>
+        <li><span data-vi="Cài WiFi bằng điện thoại, không phải ghi mật khẩu vào firmware">Wi-Fi setup from a phone, so no password is baked into the firmware</span> <a class="sha" href="https://github.com/Phat-1233/VLCNTT/commit/27fb448">27fb448</a></li>
+        <li><span data-vi="Kết nối MQTT có kiểm tra chứng chỉ TLS, cả sáu bảng dữ liệu đều bật row-level security">TLS certificate checks on the MQTT link, and row-level security on all six tables</span> <a class="sha" href="https://github.com/Phat-1233/VLCNTT/commit/b6a68a0">b6a68a0</a> <a class="sha" href="https://github.com/Phat-1233/VLCNTT/commit/6010f06">6010f06</a></li>
+      </ul>
+      <p class="links"><a href="https://github.com/Phat-1233/VLCNTT" data-vi="Code trên GitHub">Code on GitHub (README in Vietnamese)</a></p>
+      </div>
+    </article>
+
+    <article id="data">
+      <div class="roll r5"><div class="pin">
         <i class="floor" aria-hidden="true"></i>
         <div class="wall">
           <h3 class="name" data-vi="Tiền xử lý">Data prep</h3>
@@ -334,7 +385,7 @@
         </div>
         <div class="opened">
           <div class="disc" aria-hidden="true">
-            <div class="iron"><img src="assets/d4.webp" width="1000" height="1000" loading="lazy" alt="" draggable="false"><img class="ink" src="assets/t4.webp" width="1000" height="1000" loading="lazy" alt="" draggable="false"><b class="hub">0.711</b></div>
+            <div class="iron"><img src="assets/d5.webp" width="1000" height="1000" loading="lazy" alt="" draggable="false"><img class="ink" src="assets/t5.webp" width="1000" height="1000" loading="lazy" alt="" draggable="false"><b class="hub">0.711</b></div>
             <svg viewBox="-100 -100 200 200"><circle r="99.4"/><text y="-79" data-vi="0,885">0.885</text></svg>
           </div>
           <div class="tell">
@@ -372,12 +423,14 @@
     <a class="k1" href="#panomix"><i class="plate p1"></i>PanoMix</a>
     <a class="k2" href="#hirewise"><i class="plate p2"></i>HireWise</a>
     <a class="k3" href="#loko"><i class="plate p3"></i>Loko</a>
-    <a class="k4" href="#data"><i class="plate p4"></i><span data-vi="Tiền xử lý dữ liệu">Data preprocessing</span></a></p>
+    <a class="k4" href="#pomodoro"><i class="plate p4"></i>Pomodoro</a>
+    <a class="k5" href="#data"><i class="plate p5"></i><span data-vi="Tiền xử lý dữ liệu">Data preprocessing</span></a></p>
   <dl class="rack">
-    <div><dt data-vi="Machine learning và training">Machine learning and training</dt><dd data-on="1 4">PyTorch</dd><dd data-on="1">Hugging Face Transformers</dd><dd data-on="1">LoRA / QLoRA</dd><dd data-on="1">LlamaFactory</dd><dd data-on="4">scikit-learn</dd><dd data-on="1 4">pandas</dd><dd data-on="1 4">NumPy</dd></div>
+    <div><dt data-vi="Machine learning và training">Machine learning and training</dt><dd data-on="1 5">PyTorch</dd><dd data-on="1">Hugging Face Transformers</dd><dd data-on="1">LoRA / QLoRA</dd><dd data-on="1">LlamaFactory</dd><dd data-on="5">scikit-learn</dd><dd data-on="1 5">pandas</dd><dd data-on="1 5">NumPy</dd></div>
     <div><dt data-vi="Thị giác máy tính">Computer vision</dt><dd data-on="1">Grounding DINO</dd><dd data-on="1">Qwen3-VL</dd><dd data-on="1">Visual grounding</dd><dd data-on="1">Open-vocabulary detection</dd><dd data-on="1"><span data-vi="Phép chiếu 360°">360° projection</span></dd></div>
     <div><dt data-vi="LLM và tối ưu">LLMs and optimization</dt><dd data-on="1">vLLM</dd><dd data-on="3">Gemini API</dd><dd data-on="2">Groq API</dd><dd data-on="2">MCP</dd><dd data-on="3">Google OR-Tools</dd></div>
-    <div><dt data-vi="Phần mềm">Software</dt><dd data-on="1 2 3 4">Python</dd><dd>C++</dd><dd data-on="2">JavaScript</dd><dd data-on="2 3">FastAPI</dd><dd data-on="2">REST API</dd><dd data-on="2">React</dd><dd data-on="2">PostgreSQL</dd><dd data-on="2">SQLAlchemy</dd><dd data-on="1">Linux</dd><dd data-on="2">Docker</dd><dd data-on="1 2 3 4">Git</dd><dd data-on="4">GitHub Actions</dd><dd data-on="1 3">pytest</dd></div>
+    <div><dt data-vi="Phần mềm">Software</dt><dd data-on="1 2 3 5">Python</dd><dd data-on="4">C++</dd><dd data-on="2 4">JavaScript</dd><dd data-on="2 3">FastAPI</dd><dd data-on="2 4">REST API</dd><dd data-on="2">React</dd><dd data-on="2 4">PostgreSQL</dd><dd data-on="2">SQLAlchemy</dd><dd data-on="1">Linux</dd><dd data-on="2">Docker</dd><dd data-on="1 2 3 4 5">Git</dd><dd data-on="5">GitHub Actions</dd><dd data-on="1 3">pytest</dd></div>
+    <div><dt>IoT</dt><dd data-on="4">ESP32</dd><dd data-on="4">MQTT</dd><dd data-on="4">Node-RED</dd><dd data-on="4">Supabase</dd><dd data-on="4">Telegram Bot API</dd></div>
   </dl>
 </section>
 

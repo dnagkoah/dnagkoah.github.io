@@ -2,10 +2,11 @@
 import * as THREE from 'three';
 
 const PLATES = [
-  { r: 2.25, inner: 1.87, t: 0.30, color: 0xd9261c, metal: 0.25, rough: 0.42, ink: '#F2F3F5', words: ['PANOMIX', '25 KG', 'ICAART 2027'], ticks: true },
-  { r: 1.85, inner: 1.49, t: 0.30, color: 0x1b1d22, metal: 0.10, rough: 0.62, ink: '#F2F3F5', words: ['HIREWISE', '20 KG', 'LLM CLIENT'] },
-  { r: 1.47, inner: 1.12, t: 0.26, color: 0x59616b, metal: 0.55, rough: 0.45, ink: '#F2F3F5', words: ['LOKO', '15 KG', 'OR-TOOLS'] },
-  { r: 1.10, inner: 0.70, t: 0.22, color: 0xc9ced6, metal: 0.95, rough: 0.34, ink: '#0D0E10', words: ['DATA PREP', '10 KG'] },
+  { r: 2.25, inner: 1.95, t: 0.28, color: 0xd9261c, metal: 0.25, rough: 0.42, ink: '#F2F3F5', words: ['PANOMIX', '25 KG', 'ICAART 2027'], ticks: true },
+  { r: 1.93, inner: 1.63, t: 0.26, color: 0x1b1d22, metal: 0.10, rough: 0.62, ink: '#F2F3F5', words: ['HIREWISE', '20 KG', 'LLM CLIENT'] },
+  { r: 1.61, inner: 1.32, t: 0.22, color: 0x59616b, metal: 0.55, rough: 0.45, ink: '#F2F3F5', words: ['LOKO', '15 KG', 'OR-TOOLS'] },
+  { r: 1.30, inner: 1.01, t: 0.20, color: 0xdfe3e8, metal: 0.05, rough: 0.55, ink: '#0D0E10', words: ['POMODORO', '10 KG', 'ESP32'] },
+  { r: 0.99, inner: 0.66, t: 0.18, color: 0xc9ced6, metal: 0.95, rough: 0.34, ink: '#0D0E10', words: ['DATA PREP', '5 KG'] },
 ];
 let edge = 0;
 for (const p of PLATES) { p.slot = edge + p.t / 2; edge += p.t + 0.012; }
@@ -28,7 +29,7 @@ function lettering({ r, inner, ink, words, ticks }) {
   const S = small ? 1024 : 2048, c = S / 2, k = c / r, cv = document.createElement('canvas');
   cv.width = cv.height = S;
   const g = cv.getContext('2d');
-  const lip = r - 0.13, mid = (inner + lip) / 2 * k, size = (lip - inner) * k * 0.92;
+  const lip = r - 0.13, mid = (inner + lip) / 2 * k, size = (lip - inner) * k * 1.12;
   g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = `800 ${size}px "Barlow Condensed", sans-serif`;
   const all = [...words, ...words];

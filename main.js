@@ -41,7 +41,7 @@ const reveal = new IntersectionObserver(es => {
 all('.meter, .chart').forEach(el => reveal.observe(el));
 
 // Vòng tạ trên từng công cụ: dự án nào đã dùng nó.
-const NAMES = ['PanoMix', 'HireWise', 'Loko', 'Data preprocessing'];
+const NAMES = ['PanoMix', 'HireWise', 'Loko', 'Pomodoro', 'Data preprocessing'];
 for (const dd of all('[data-on]')) for (const n of dd.dataset.on.split(' '))
   dd.insertAdjacentHTML('beforeend', `<i class="plate p${n}" role="img" aria-label="${NAMES[n - 1]}" title="${NAMES[n - 1]}"></i>`);
 

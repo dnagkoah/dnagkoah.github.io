@@ -94,7 +94,7 @@ h1 span { display: block; }
 .legend a, .rack-key a { display: inline-flex; align-items: center; gap: 9px; color: var(--text); text-decoration: none; padding: 4px 0; }
 .legend a:hover, .rack-key a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .plate { flex: none; display: inline-block; width: .8em; height: .8em; border-radius: 50%; border: .26em solid var(--c); }
-.p1 { --c: var(--red); } .p2 { --c: #636b76; } .p3 { --c: #9aa3ae; } .p4 { --c: #e6e9ee; }
+.p1 { --c: var(--red); } .p2 { --c: #636b76; } .p3 { --c: #8f98a4; } .p4 { --c: #fff; } .p5 { --c: #c3c9d1; }
 
 /* Bảng điểm */
 .board { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: var(--card); border-radius: 4px; }
@@ -146,10 +146,10 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .sets > article { scroll-margin-top: -88px; } .flow .sets > article { scroll-margin-top: calc(-50svh - 88px); }
 .roll { --wall: #F2F3F5; --ink: #0D0E10; --floor: color-mix(in srgb, var(--wall) 88%, #0D0E10); --y: 68%;
   position: relative; z-index: 1; width: 100vw; margin-left: calc(-40vw - 24px); color: var(--ink); background: var(--floor); }
-.r2 { --wall: #949BA4; } .r3 { --wall: #C9CED6; } .r4 { --wall: #262930; --ink: #F2F3F5; }
+.r2 { --wall: #949BA4; } .r3 { --wall: #C9CED6; } .r4 { --wall: #59616B; --ink: #F2F3F5; } .r5 { --wall: #262930; --ink: #F2F3F5; }
 .pin { --t: 1; position: relative; overflow-x: clip; background: var(--wall); }
 .name { font-size: min(var(--fs), 72svh); line-height: 1; padding: clamp(90px, 11vw, 170px) 4vw 0; margin-bottom: -.1em; text-transform: uppercase; white-space: nowrap; letter-spacing: -.02em; }
-.r1 { --fs: 28.4vw; } .r2 { --fs: 27vw; } .r3 { --fs: 50vw; } .r4 { --fs: 24vw; } :lang(vi) .r4 { --fs: 23vw; }
+.r1 { --fs: 28.4vw; } .r2 { --fs: 27vw; } .r3 { --fs: 50vw; } .r4 { --fs: 23.8vw; } .r5 { --fs: 24vw; } :lang(vi) .r5 { --fs: 23vw; }
 .under { display: flex; justify-content: space-between; gap: 8px 40px; padding: clamp(18px, 3.4vh, 36px) var(--pad); background: var(--floor); }
 .under .lead { font: 600 clamp(1.4rem, max(2.3vw, 2.7svh), 2.3rem)/1.18 var(--head); max-width: 26em; }
 .under .meta { color: inherit; font-weight: 500; margin: .3em 0 0; max-width: 16em; text-align: right; }
@@ -164,7 +164,7 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .tell .big { font: 800 clamp(1.7rem, 2.9vw, 2.8rem)/1.15 var(--head); text-wrap: balance; }
 .parts { margin-top: clamp(14px, 3vh, 32px); font-weight: 500; font-size: clamp(1rem, 1.35vw, 1.4rem); }
 .parts li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); opacity: calc(.62 + .38 * var(--on)); }
-.parts b { font-family: var(--mono); }
+.parts b { font-family: var(--mono); white-space: nowrap; }
 /* HireWise: sáu trọng số sáng lần lượt */
 .r2 :is(g, li) { --on: clamp(0, var(--t) * 8 - var(--i) - .4, 1); }
 .r2 circle { stroke: #F2F3F5; stroke-width: 31; stroke-opacity: calc(.1 + .86 * var(--on)); } .r2 text { fill: color-mix(in srgb, #0D0E10 calc(var(--on) * 100%), #949BA4); }
@@ -175,9 +175,12 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .r3 line { stroke: var(--red); stroke-width: 1.8; rotate: calc(var(--t) * 298.8deg); }
 .r3 .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } .r3 .parts li { justify-content: start; align-items: center; }
 .r3 .parts li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), transparent); }
+/* Pomodoro: mỗi vạch là một phút của phiên 25 phút, vạch đỏ là lúc mất WiFi */
+.r4 svg { mask: conic-gradient(#000 calc(var(--t) * 125%), rgb(0 0 0 / .16) 0); } .r4 path { stroke: #0D0E10; stroke-width: 13; stroke-dasharray: .8 .2; stroke-dashoffset: -.1; } .r4 path + path { stroke: var(--red); }
+.r4 li { --on: clamp(0, (var(--t) - var(--a)) * 20, 1); } .r4 .hub { font-size: 6.2cqw; }
 /* Data: vòng đỏ là điểm ảo 0,885, bánh tạ xẹp về điểm thật 0,711, đường kính vẽ đúng tỉ lệ */
-.r4 .iron { scale: calc(1 - .1966 * var(--t) * var(--t) * (3 - 2 * var(--t))); transform-origin: 50% 100%; } .r4 .hub { font-size: 7cqw; }
-.r4 svg { font-size: 19px; } .r4 circle { stroke: var(--red); stroke-width: 1.2; } .r4 text { fill: var(--red); opacity: calc(var(--t) * 5 - 3); }   /* bánh xẹp đủ chỗ rồi mới hiện số */
+.r5 .iron { scale: calc(1 - .1966 * var(--t) * var(--t) * (3 - 2 * var(--t))); transform-origin: 50% 100%; } .r5 .hub { font-size: 7cqw; }
+.r5 svg { font-size: 19px; } .r5 circle { stroke: var(--red); stroke-width: 1.2; } .r5 text { fill: var(--red); opacity: calc(var(--t) * 5 - 3); }   /* bánh xẹp đủ chỗ rồi mới hiện số */
 
 .floor, .room { display: none; }
 .flow .roll { height: 250svh; } .flow.dive .r1 { height: 545svh; }   /* khớp với các mốc trong posters.js */
@@ -296,6 +299,9 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
   background: linear-gradient(var(--text), var(--text)) 100% 50% / 5px 14px no-repeat, linear-gradient(var(--c), var(--c)) 0 50% / 100% 4px no-repeat; }
 .day .late::after { left: calc(var(--from) * 1%); width: auto; right: 0; transform-origin: 100% 50%; background-position: 0 50%, 0 50%; }
 
+/* Thử làm hỏng: bên trái là cú thử, bên phải là kết quả */
+.trial tr { border-top: 1px solid var(--line); } .trial thead tr { border: 0; } .trial tr > * { width: 50%; padding: 12px 24px 12px 0; vertical-align: top; } .trial thead th { padding-block: 0 8px; } .trial td { font-weight: 600; }
+
 /* Chạy từ 0 khi cuộn tới */
 @media (prefers-reduced-motion: no-preference) {
   .meter::before, .cross tbody td::after, .day p::after { transition: transform .6s ease-out; }
@@ -321,10 +327,11 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .rack dd { display: flex; align-items: center; gap: 5px; font-size: .9375rem; line-height: 1; padding: 15px 15px 14px; background: linear-gradient(#24282e, #1b1e23); border: 1px solid #343942; border-bottom: 0; border-radius: 3px 3px 0 0; transition: opacity .2s ease-out; }
 /* Bánh nặng thì to, bánh nhẹ thì nhỏ, để không phải phân biệt chỉ bằng màu xám. */
 #rack .plate { width: var(--d); height: var(--d); border-width: calc(var(--d) * .31); }
-#rack .p1 { --d: 15px; } #rack .p2 { --d: 13px; --c: #7b8491; } #rack .p3 { --d: 11px; --c: #b1b9c3; } #rack .p4 { --d: 9px; --c: #fff; }
+#rack .p1 { --d: 15px; } #rack .p2 { --d: 13px; --c: #7b8491; } #rack .p3 { --d: 11px; --c: #a3abb6; } #rack .p4 { --d: 10px; } #rack .p5 { --d: 9px; --c: #cdd3da; }
 .rack .plate:first-of-type { margin-left: 5px; }
 #rack:has(.k1:is(:hover, :focus-visible)) dd:not(:has(.p1)), #rack:has(.k2:is(:hover, :focus-visible)) dd:not(:has(.p2)),
-#rack:has(.k3:is(:hover, :focus-visible)) dd:not(:has(.p3)), #rack:has(.k4:is(:hover, :focus-visible)) dd:not(:has(.p4)) { opacity: .25; }
+#rack:has(.k3:is(:hover, :focus-visible)) dd:not(:has(.p3)), #rack:has(.k4:is(:hover, :focus-visible)) dd:not(:has(.p4)),
+#rack:has(.k5:is(:hover, :focus-visible)) dd:not(:has(.p5)) { opacity: .25; }
 
 /* Bài báo */
 .split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
@@ -404,6 +411,7 @@ footer.wrap canvas { position: absolute; right: 0; top: 0; width: 56%; height: 1
 @media (max-aspect-ratio: 13/10), (max-height: 480px) {
   .tell .big { font-size: clamp(1.3rem, min(4.2svh, 6.6vw), 2.6rem); }
   .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 12px; font-size: clamp(.85rem, min(3.7vw, 3.4svh), 1.15rem); } .parts li { padding: clamp(4px, 1.1svh, 10px) 0; line-height: 1.4; }
+  .r4 .parts { grid-template-columns: 1fr; } .r4 .parts li { padding-block: clamp(3px, .8svh, 8px); }   /* câu dài hơn, mỗi bước một dòng */
 }
 @media (max-height: 480px) and (min-aspect-ratio: 13/10) { .roll { --y: 52%; } .name { font-size: min(var(--fs), 46svh); } }   /* điện thoại xoay ngang */
 /* Điện thoại dọc: ảnh tĩnh hiện trước, thanh tạ 3D nạp xong thì thay vào. */
