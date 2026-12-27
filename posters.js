@@ -106,9 +106,13 @@ async function open() {
   g.linkProgram(prog); if (!g.getProgramParameter(prog, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(prog));
   g.useProgram(prog); at = Object.fromEntries(['disc', 'eye', 'lit', 'dim'].map(n => [n, g.getUniformLocation(prog, n)]));
   for (const [i, photo] of photos.entries()) {
-    await new Promise(requestAnimationFrame);   // mỗi ảnh một khung hình: nạp cả hai cùng lúc thì trang khựng lại đúng lúc bánh tạ đang lăn
-    g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, photo); photo.close();
+    g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texStorage2D(g.TEXTURE_2D, 1, g.RGB8, photo.width, photo.height);
     for (const [k, v] of [['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR'], ['WRAP_T', 'CLAMP_TO_EDGE']]) g.texParameteri(g.TEXTURE_2D, g['TEXTURE_' + k], g[v]);
+    for (let y = 0; y < photo.height; y += 256) {   // mỗi khung hình một dải: nạp cả ảnh một lần thì máy yếu khựng lại đúng lúc bánh tạ đang lăn
+      await new Promise(requestAnimationFrame);
+      g.pixelStorei(g.UNPACK_SKIP_ROWS, y); g.texSubImage2D(g.TEXTURE_2D, 0, 0, y, photo.width, Math.min(256, photo.height - y), g.RGB, g.UNSIGNED_BYTE, photo);
+    }
+    photo.close();
   }
   g.uniform1i(g.getUniformLocation(prog, 'band'), 1);
   gl = g; measure();
