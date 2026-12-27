@@ -125,8 +125,7 @@ h1 span { display: block; }
 .sets { position: relative; margin-left: 40vw; padding: 0 var(--pad) 0 24px; max-width: 900px; }
 .sets::before { left: 24px; }
 .sets h2 { margin-bottom: 24px; }
-.creed { font-size: clamp(1.15rem, 1.5vw, 1.375rem); line-height: 1.55; color: var(--muted); max-width: 34em; }
-.creed b { display: block; font: 800 clamp(1.7rem, 2.6vw, 2.4rem)/1.15 var(--head); color: var(--text); margin-bottom: 8px; }
+.creed { font-size: clamp(1.15rem, 1.5vw, 1.375rem); line-height: 1.55; color: var(--muted); max-width: 34em; padding-top: 12px; }
 .lift > p:not([class]) { max-width: 42em; margin-top: 20px; }
 .lift .chart ~ p:not([class]) { margin-top: 28px; } .lift p:not([class]) + p:not([class]) { margin-top: 16px; }
 .lift .links { margin-top: 28px; }
