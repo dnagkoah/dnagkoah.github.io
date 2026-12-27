@@ -102,6 +102,15 @@ pano.addEventListener('scroll', look, { passive: true });
 new ResizeObserver(() => { if (!pano.scrollLeft) turnTo(40); look(); }).observe(pano);
 new IntersectionObserver(([e]) => { playing = e.isIntersecting; look(); }, { rootMargin: '-25% 0px -25% 0px' }).observe(one('.view'));
 
+// ---- Thanh tạ ở phần dự án đi theo khối chữ đang đọc ----
+const stage = one('.stage'), blocks = all('.bare, .lift'), inView = new Set();
+const follow = new IntersectionObserver(es => {
+  for (const e of es) inView[e.isIntersecting ? 'add' : 'delete'](e.target);
+  const block = blocks.findLast(b => inView.has(b));
+  if (block && block !== stage.parentNode) block.prepend(stage);
+});
+blocks.forEach(b => follow.observe(b));
+
 // ---- Thanh tạ 3D nạp sau cùng; máy không có GPU thì giữ ảnh tĩnh ----
 const hero = one('.hero');
 const phone = matchMedia('(max-width: 560px) and (max-aspect-ratio: 13/10)').matches; // có sẵn ảnh tĩnh, không cần vội
@@ -134,9 +143,9 @@ try {
   bar.load(0, bar.total, phone ? null : 0.28);
   requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('live')));
   const lifts = all('.lift');
-  // Màn mở vừa cuộn đi thì bánh của dự án đó trượt lên thanh. Theo dõi cả vùng phía trên vạch, để nhảy tới đâu cũng đếm đúng.
-  const loadLifts = () => bar.load(1, lifts.filter(a => a.getBoundingClientRect().top <= innerHeight * 0.5).length);
-  const onLine = new IntersectionObserver(loadLifts, { rootMargin: '99999px 0px -50% 0px' });
+  // Thanh tạ vừa vào trọn màn hình thì bánh của dự án đó trượt lên. Theo dõi cả vùng phía trên vạch, để nhảy tới đâu cũng đếm đúng.
+  const loadLifts = () => bar.load(1, lifts.filter(a => a.getBoundingClientRect().top <= innerHeight * 0.15).length);
+  const onLine = new IntersectionObserver(loadLifts, { rootMargin: '99999px 0px -85% 0px' });
   lifts.forEach(a => onLine.observe(a));
   new IntersectionObserver(([e]) => bar.load(2, e.isIntersecting ? bar.total : 0, 0.2), { threshold: 0.35 }).observe(one('footer'));
   look();

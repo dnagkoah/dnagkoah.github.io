@@ -154,17 +154,16 @@ function draw(r) {
 
 let raf = 0, last = 0;
 function tick(now) {
-  const dt = Math.min(0.05, (now - last) / 1000), rects = posters.map(r => r.el.getBoundingClientRect()); let moving = false, covered = false;
+  const dt = Math.min(0.05, (now - last) / 1000), rects = posters.map(r => r.el.getBoundingClientRect()); let moving = false;
   raf = 0; last = now;
   if (gl && ready < 1) { ready = Math.min(1, ready + dt * 2.5); moving = true; }
   posters.forEach((r, i) => {
     const { top, bottom } = rects[i], to = (r.H - top) / r.H;
     if (!r.H || top > innerHeight * 2 || bottom < -innerHeight) { r.u = null; return; }   // còn xa: nghỉ
     const lag = to - (r.u ?? to); r.u = Math.abs(lag) < 5e-4 ? to : to - lag * Math.exp(-13 * dt);
-    moving ||= r.u !== to; covered ||= top <= 0 && bottom >= innerHeight;
+    moving ||= r.u !== to;
     draw(r);
   });
-  root.classList.toggle('covered', covered);
   if (moving) wake();
 }
 function wake() { raf ||= requestAnimationFrame(tick); }
