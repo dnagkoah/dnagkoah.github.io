@@ -81,7 +81,8 @@ function gymLights(renderer) {
   return env;
 }
 
-export async function startScene({ stages, reduced, gl }) {
+// seated(i): bánh thứ i vừa chạm chỗ trên thanh.
+export async function startScene({ stages, reduced, gl, seated }) {
   await Promise.race([document.fonts.load('800 80px "Barlow Condensed"', 'PANOMIX 25 KG'), new Promise(r => setTimeout(r, 2500))]);
 
   const renderer = new THREE.WebGLRenderer({ canvas: gl.canvas, context: gl, antialias: true, alpha: true });
@@ -162,13 +163,17 @@ export async function startScene({ stages, reduced, gl }) {
     spin: PLATES.map((_, i) => i * 0.5), x: PLATES.map(() => OFF_BAR), tween: PLATES.map(() => null),
   }));
 
-  function load(view, count, stagger = 0) {
-    PLATES.forEach((p, i) => {
-      const to = i < count ? p.slot : OFF_BAR;
+  // x: bánh còn cách chỗ của nó bao xa. Bánh trong vào trước, bánh ngoài ra trước, bánh sau chờ bánh ngay trước nó,
+  // nên dù cuộn lên cuộn xuống giữa chừng thì các bánh cũng không đi xuyên nhau.
+  function load(view, count, stagger = 0.2) {
+    const move = (i, to, ahead) => {
+      if (reduced || stagger === null || to && !view.visible) { view.tween[i] = null; view.x[i] = to; return; } // null: đặt sẵn, không trượt; đang khuất thì tháo luôn, khỏi để dở
       if ((view.tween[i]?.to ?? view.x[i]) === to) return;
-      if (reduced || stagger === null) { view.x[i] = to; return; } // null: đặt sẵn, không trượt vào
-      view.tween[i] = { from: view.x[i], to, t: -i * stagger, dur: i < count ? 0.75 : 0.5 };
-    });
+      view.tween[i] = view.x[i] === to ? null : { from: view.x[i], to, t: ahead ? Math.min(0, ahead.t - stagger) : 0, dur: to ? 0.5 : 0.75 };
+    };
+    for (let i = 0; i < count; i++) move(i, 0, view.tween[i - 1]);
+    for (let i = PLATES.length - 1; i >= count; i--) move(i, OFF_BAR, view.tween[i + 1]);
+    if (stagger === null || !view.visible) draw(view, last); // vẽ luôn dù đang khuất, để lúc hiện lại không lóe lên hình cũ
     stir(view);
   }
 
@@ -176,10 +181,13 @@ export async function startScene({ stages, reduced, gl }) {
   function step(view, dt) {
     view.tween.forEach((tw, i) => {
       if (!tw) return;
-      tw.t += dt;
+      tw.t += dt; tw.shown ||= view.visible;
       const k = Math.min(1, Math.max(0, tw.t / tw.dur));
-      view.x[i] = tw.from + (tw.to - tw.from) * (1 - (1 - k) ** 3);
-      if (k === 1) { view.tween[i] = null; if (tw.to !== OFF_BAR) view.shake = 1; }
+      // Bánh vào thì còn đà lúc chạm chỗ, khớp với tiếng đập; bánh ra thì trôi chậm dần.
+      view.x[i] = tw.from + (tw.to - tw.from) * (tw.to ? 1 - (1 - k) ** 3 : (1 - (1 - 0.6 * k) ** 3) / 0.936);
+      if (k < 1) return;
+      view.tween[i] = null; view.x[i] = tw.to;
+      if (!tw.to) { view.shake = 1; if (tw.shown) seated(i); } // không ai thấy nó trượt vào thì đừng kêu
     });
     view.vel *= Math.exp(-1.6 * dt);
     view.shake *= Math.exp(-9 * dt);
@@ -200,7 +208,7 @@ export async function startScene({ stages, reduced, gl }) {
   function draw(view, now) {
     const { w, h } = view;
     if (!w || !h) return;
-    plates.forEach((g, i) => { g.position.x = view.x[i]; g.rotation.x = view.spin[i]; g.visible = view.x[i] < OFF_BAR; });
+    plates.forEach((g, i) => { g.position.x = PLATES[i].slot + view.x[i]; g.rotation.x = view.spin[i]; g.visible = view.x[i] < OFF_BAR; });
     needle.visible = view.turn !== null;
     marks.forEach((m, i) => {
       m.visible = needle.visible && i < view.marks.length;
@@ -228,7 +236,8 @@ export async function startScene({ stages, reduced, gl }) {
     raf = 0;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     let moving = false;
-    for (const v of views) if (v.visible) { moving = step(v, dt) || moving; draw(v, now); }
+    // Vừa khuất mà bánh còn đang trượt thì cho trượt nốt; để dở thì lúc cuộn ngược về nó mới chạm chỗ và kêu thừa một tiếng.
+    for (const v of views) if (v.visible || v.tween.some(Boolean)) { moving = step(v, dt) || moving; draw(v, now); }
     if (moving) wake();
   }
   function wake() { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); }
@@ -271,7 +280,7 @@ export async function startScene({ stages, reduced, gl }) {
   }, { passive: true });
 
   return {
-    total: PLATES.length,
+    total: PLATES.length, plates: PLATES,
     load: (i, count, stagger) => load(views[i], count, stagger),
     look: (i, turn) => { views[i].turn = turn; stir(views[i]); },  // 0..1 vòng tính từ mép trái ảnh, null: thôi làm la bàn
     mark: (i, percents) => { views[i].marks = percents; wake(); },

@@ -67,6 +67,11 @@ h4 { font: 600 1.0625rem/1.4 var(--body); margin-top: 32px; }
 .lang button { font: 700 .8125rem/1 var(--mono); color: var(--muted); background: none; border: 0; padding: 10px 12px; cursor: pointer; transition: color .2s ease-out; }
 .lang button:hover { color: var(--text); }
 .lang [aria-pressed=true], .lang [aria-pressed=true]:hover { color: var(--bg); background: var(--text); border-radius: 3px; }
+.sound { display: flex; align-items: center; gap: 7px; height: 35px; margin-right: -16px; padding: 0 11px; line-height: 1; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; transition: color .2s ease-out; }
+.sound:hover, .sound[aria-pressed=true] { color: var(--text); }
+.sound svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .sound path:first-child { fill: currentColor; }
+.sound[aria-pressed=true] .cut, .sound[aria-pressed=false] .wave { display: none; }
+:root.still .sound { display: none; }   /* không có thanh tạ 3D thì không có gì để kêu */
 
 /* Mở đầu */
 .hero { --still: url(assets/barbell.webp) 100% 50% / auto 100% no-repeat;
@@ -114,6 +119,14 @@ h1 span { display: block; }
 .lights i, .proof i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 0 18px rgb(255 255 255 / .45); }
 .lights span { margin-left: 6px; }
 
+/* Khoa đu trên thanh xà ở đầu bảng kỷ lục. --hang: từ xà xuống mép bảng. Bảng che phần dưới của ảnh, ngón tay chỉ ngang tiêu đề.
+   Thanh xà vẽ ở sau ảnh, dày vừa khít lòng bàn tay trong ảnh: đổi ảnh thì đo lại hai số của thanh và tâm xoay. */
+#records { --hang: min(clamp(370px, 52svh, 470px), 90vw); --side: calc(var(--pad) + 2.4vw); padding-top: calc(var(--hang) - var(--rows, 1) * 1.02 * clamp(3rem, 7vw, 6rem) - clamp(28px, 4vw, 56px));
+  background: radial-gradient(circle calc(.5 * var(--hang)) at calc(100% - var(--side) - .26 * var(--hang)) calc(.55 * var(--hang)), #282c33, transparent) no-repeat; }
+#records::before { top: calc(.0265 * var(--hang)); left: calc(50% - 50vw); right: calc(50% - 50vw); height: calc(.0304 * var(--hang)); border: 0; background: linear-gradient(#1b1e23, #aeb6c0 22%, #5b626d 45%, #23272d 80%, #3a3f47); }
+.khoa { position: absolute; top: 0; right: var(--side); width: auto; height: calc(1.155 * var(--hang)); border: 0; border-radius: 0; transform-origin: 39.4% 3.6%; }
+#records .board { position: relative; box-shadow: 0 -14px 34px -6px rgb(13 14 16 / .55); }
+
 /* Dự án. Thanh tạ 3D nằm trong khối chữ đang đọc (main.js dời nó đi theo) và chỉ ghim giữa màn hình trong khối đó,
    nên màn mở đẩy nó đi chứ không che ngang. Khối ngắn vẫn cao đủ một màn hình để thanh tạ hiện trọn. */
 .bare, .lift { position: relative; min-height: 100vh; align-content: center; padding-block: clamp(64px, 9vw, 130px); }
@@ -147,6 +160,7 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .roll { --wall: #F2F3F5; --ink: #0D0E10; --floor: color-mix(in srgb, var(--wall) 88%, #0D0E10); --y: 68%;
   position: relative; z-index: 1; width: 100vw; margin-left: calc(-40vw - 24px); color: var(--ink); background: var(--floor); }
 .r2 { --wall: #949BA4; } .r3 { --wall: #C9CED6; } .r4 { --wall: #59616B; --ink: #F2F3F5; } .r5 { --wall: #262930; --ink: #F2F3F5; }
+.r1 { --iron: #D62224; --hole: 12%; } .r2 { --iron: #27292C; --hole: 14%; } .r3 { --iron: #47505B; --hole: 17%; } .r4 { --iron: #D9DBDD; --hole: 20.5%; } .r5 { --iron: #676B72; --hole: 27%; }   /* màu và cỡ lỗ của từng bánh, đo trên ảnh */
 .pin { --t: 1; --face: 1; position: relative; overflow-x: clip; background: var(--wall); }
 .name { font-size: min(var(--fs), 72svh); line-height: 1; padding: clamp(90px, 11vw, 170px) 4vw 0; margin-bottom: -.1em; text-transform: uppercase; white-space: nowrap; letter-spacing: -.02em; }
 .r1 { --fs: 28.4vw; } .r2 { --fs: 27vw; } .r3 { --fs: 50vw; } .r4 { --fs: 23.8vw; } .r5 { --fs: 24vw; } :lang(vi) .r5 { --fs: 23vw; }
@@ -156,7 +170,7 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .opened { display: grid; grid-template-columns: min(74svh, 46vw, 100svh - 150px) minmax(0, 1fr); align-items: center; gap: 5vw; padding: 84px var(--pad) 40px; }
 .disc { position: relative; aspect-ratio: 1; }
 .disc::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: -3.5%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(13 14 16 / .5), transparent); }
-.iron { position: absolute; inset: 0; container-type: size; }
+.iron { position: absolute; inset: 0; container-type: size; background: radial-gradient(closest-side, #0000 var(--hole), var(--iron) 0 98.5%, #0000 99%); }   /* lót màu dưới ảnh: ảnh tới trễ thì bánh lăn vào vẫn đủ màu */
 .iron img { position: absolute; inset: 0; height: 100%; border: 0; border-radius: 0; }
 .hub { position: absolute; inset: 0; display: grid; place-items: center; font: 700 6cqw/1 var(--mono); letter-spacing: -.06em; }   /* con số nằm trong lỗ bánh tạ */
 .disc :is(svg, .hub) { opacity: var(--face); }   /* lúc còn lăn thì mặt bánh để trơn */
@@ -250,7 +264,7 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
 .next { order: 3; grid-area: auto / 2 / span 2; align-self: start; margin-top: 18px; }
 .play.last .more, .play:not(.last) .again { display: none; }
 .credit { color: var(--muted); font-size: .875rem; line-height: 1.55; max-width: 48em; margin-top: 8px; }
-:root:not(.js) :is(.lang, .answers, .verdict, .tally, .judge, .copy) { display: none; }
+:root:not(.js) :is(.sound, .lang, .answers, .verdict, .tally, .judge, .copy) { display: none; }
 :root:not(.js) .play { display: flex; flex-direction: column; } :root:not(.js) .rounds { order: 2; } :root:not(.js) .view { margin-top: 20px; }
 
 /* Biểu đồ: bảng thật, số nào cũng đọc được */
@@ -311,8 +325,10 @@ figcaption { font-size: .875rem; line-height: 1.55; color: var(--muted); }
   .js .meter:not(.on)::before, .js .chart:not(.on) :is(tbody td, p)::after { transform: scaleX(0); }
   .js .meter:not(.on) i { left: 0; }
   .js .dumb:not(.on) .track i { width: 0; } .js .dumb:not(.on) .track::after { left: calc(var(--a) * 1%); }
+  @supports (animation-timeline: view()) { .khoa { animation: sway linear both; animation-timeline: view(); } }
   .box { animation: lock .3s ease-out both; animation-delay: calc(var(--i) * 40ms); }
 }
+@keyframes sway { 0% { rotate: 4deg; } 28% { rotate: -1deg; } 46%, 100% { rotate: 0deg; } }   /* nghiêng về phía ngón cái tì vào xà, nghiêng ngược lại thì hở ra */
 @keyframes lock { from { opacity: 0; scale: 1.5; } }
 
 /* Giá thiết bị */
@@ -388,6 +404,7 @@ footer.wrap canvas { position: absolute; right: 0; top: 0; width: 56%; height: 1
 
   .hero { padding-bottom: calc(80px + env(safe-area-inset-bottom)); } .role { max-width: 23em; }
 
+  #records { --rows: 2; } #records h2 { max-width: 4.2em; }
   .stage, .wide { display: none; } .bare, .lift { min-height: 0; } .bare { padding-top: 80px; }
   .sets { margin-left: 0; padding-left: var(--pad); } .sets::before { left: var(--pad); }
   .roll { margin-left: calc(-1 * var(--pad)); } .opened { padding: 64px var(--pad) calc(74px + env(safe-area-inset-bottom)); }
@@ -424,7 +441,8 @@ footer.wrap canvas { position: absolute; right: 0; top: 0; width: 56%; height: 1
 }
 @media (max-width: 560px) and (max-height: 779px) { .legend { display: none; } }
 @media (max-width: 560px) {
-  body { font-size: 1rem; }
+  body { font-size: 1rem; } #records { --side: var(--pad); }
+  .sound { padding: 0 9px; } .sound span { position: absolute; clip-path: inset(50%); }   /* chỉ còn hình loa, trình đọc màn hình vẫn đọc được chữ */
   .hero { --gap: 18px; }
   h1 { font-size: min(16.2vw, 9.6svh); }
   .role { margin-top: 12px; font-size: 1.0625rem; }
@@ -445,4 +463,4 @@ footer.wrap canvas { position: absolute; right: 0; top: 0; width: 56%; height: 1
   .day tr { display: block; } .day tbody th { display: block; width: auto; padding: 10px 0 0; font-weight: 600; } .day tbody td, .day .axis { display: block; }
   .day thead th { display: none; } .day .axis { height: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .sound { display: none; } }   /* bánh tạ đặt sẵn, không trượt vào nên không có tiếng */

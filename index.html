@@ -22,6 +22,7 @@
 <script>document.documentElement.classList.add('js', ...(matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : ['flow', 'dive']))</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
 <link rel="modulepreload" href="posters.js">
+<link rel="modulepreload" href="sound.js">
 <script type="module" src="main.js"></script>
 </head>
 <body>
@@ -36,6 +37,7 @@
     <a href="#papers" data-vi="Bài báo">Papers</a>
     <a href="#contact" data-vi="Liên hệ">Contact</a>
   </nav>
+  <button type="button" class="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.2v5.6h3.6L12 19.4V4.6L6.6 9.2z"/><path class="wave" d="M15.6 8.6a4.8 4.8 0 0 1 0 6.8M18.4 5.8a8.8 8.8 0 0 1 0 12.4"/><path class="cut" d="m16 9.2 5.6 5.6m0-5.6L16 14.8"/></svg><span data-vi="Tiếng">Sound</span></button>
   <div class="lang" role="group" aria-label="Language" data-vi-aria-label="Ngôn ngữ">
     <button type="button" data-lang="en" aria-pressed="true">EN</button>
     <button type="button" data-lang="vi" aria-pressed="false">VI</button>
@@ -68,6 +70,7 @@
 </section>
 
 <section class="wrap" id="records">
+  <img class="khoa" src="assets/khoa.webp" width="606" height="1329" loading="lazy" alt="Khoa in a white shirt and black tie, smiling, hanging from the bar by one hand and pointing at the records" data-vi-alt="Khoa mặc áo sơ mi trắng, cà vạt đen, cười tươi, một tay đu trên xà, tay kia chỉ về phía kỷ lục">
   <h2 data-vi="Kỷ lục cá nhân">Personal records</h2>
   <dl class="board">
     <div>

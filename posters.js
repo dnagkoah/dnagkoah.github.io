@@ -175,6 +175,8 @@ if (root.classList.contains('flow')) {
   addEventListener('scroll', wake, { passive: true }); addEventListener('click', wake);   // click: vừa đổi ngôn ngữ thì viết lại con số
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; ready = 0; wake(); });
   canvas.addEventListener('webglcontextrestored', tryOpen);
+  // Bánh tạ đứng chờ ở ngoài mép phải nên trình duyệt tưởng chưa cần tới, bánh lăn vào rồi mới tải mặt bánh. Vừa bắt đầu cuộn thì nạp luôn.
+  addEventListener('scroll', () => { for (const img of document.querySelectorAll('.iron img')) img.loading = 'eager'; }, { once: true });
   // Ảnh 360° nặng nhất trang nên chỉ nạp khi màn mở còn cách một màn hình.
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); tryOpen(); } }, { rootMargin: '100% 0px' }).observe(posters[0].el);
 }

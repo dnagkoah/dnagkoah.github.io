@@ -1,4 +1,5 @@
 import { SEE } from './posters.js';
+import { unlock, prepare, play as clang, volume } from './sound.js';
 const root = document.documentElement;
 const one = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -111,6 +112,28 @@ const follow = new IntersectionObserver(es => {
 });
 blocks.forEach(b => follow.observe(b));
 
+// ---- Tiếng tạ gang mỗi lần một bánh chạm chỗ ----
+const speaker = one('.sound');
+let sound = false, muted; try { muted = localStorage.sound === 'off'; } catch {}
+async function setSound(on) {
+  if (on) await unlock();
+  sound = on; volume(on); speaker.setAttribute('aria-pressed', on);
+  if (on && bar) prepare(bar.plates);
+}
+const seated = i => { if (sound) clang(i); };
+const rack = () => bar.load(0, bar.total, 0.28);
+// Trình duyệt chặn tiếng tới khi người xem bấm hoặc gõ phím lần đầu, nên loa hiện là đang tắt cho tới lúc đó.
+// Màn hình nhỏ không có thanh tạ ở phần dự án (stage bị ẩn), nên chỉ bật khi bấm đúng nút loa.
+for (const t of ['click', 'keydown']) addEventListener(t, e => { if (!sound && !muted && stage.offsetWidth && speaker.offsetWidth && !speaker.contains(e.target)) setSound(true); });
+speaker.addEventListener('click', async () => {
+  muted = sound; try { localStorage.sound = muted ? 'off' : 'on'; } catch {}
+  await setSound(!muted);
+  if (muted || !bar) return;
+  // Vừa bật thì phải nghe được ngay: ở đầu trang thì lắp lại cả dàn tạ, chỗ khác thì gõ một tiếng.
+  if (top.classList.contains('solid')) return prepare(bar.plates).then(() => clang(2));
+  bar.load(0, 0, 0); setTimeout(rack, 350);
+});
+
 // ---- Thanh tạ 3D nạp sau cùng; máy không có GPU thì giữ ảnh tĩnh ----
 const hero = one('.hero');
 const phone = matchMedia('(max-width: 560px) and (max-aspect-ratio: 13/10)').matches; // có sẵn ảnh tĩnh, không cần vội
@@ -128,7 +151,7 @@ try {
   await loaded();
   const { startScene } = await import('./scene.js');
   bar = await startScene({
-    gl, reduced,
+    gl, reduced, seated,
     stages: [
       { canvas: one('.hero canvas'), dust: true, frame: (w, h) => portrait.matches
         ? above(w, h)
@@ -140,14 +163,19 @@ try {
       { canvas: one('footer canvas'), frame: () => ({ size: 0.62, by: 'h', angle: 1.2, lift: 0.7, x: 0.02, y: 0 }) },
     ],
   });
-  bar.load(0, bar.total, phone ? null : 0.28);
+  if (sound) prepare(bar.plates);
+  phone && !sound ? bar.load(0, bar.total, null) : rack();
   requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('live')));
   const lifts = all('.lift');
   // Thanh tạ vừa vào trọn màn hình thì bánh của dự án đó trượt lên. Theo dõi cả vùng phía trên vạch, để nhảy tới đâu cũng đếm đúng.
   const loadLifts = () => bar.load(1, lifts.filter(a => a.getBoundingClientRect().top <= innerHeight * 0.15).length);
   const onLine = new IntersectionObserver(loadLifts, { rootMargin: '99999px 0px -85% 0px' });
   lifts.forEach(a => onLine.observe(a));
-  new IntersectionObserver(([e]) => bar.load(2, e.isIntersecting ? bar.total : 0, 0.2), { threshold: 0.35 }).observe(one('footer'));
+  // Cuối trang: các bánh vừa khuất hết là tháo tạ ngay (chúng bắt đầu từ 19% chiều cao khung), nên lần nào quay lại cũng thấy lắp từ đầu.
+  new IntersectionObserver(es => {
+    const seen = es.at(-1).intersectionRatio;
+    if (seen < 0.15) bar.load(2, 0, null); else if (seen >= 0.35) bar.load(2, bar.total);
+  }, { threshold: [0.15, 0.35] }).observe(one('footer'));
   look();
 } catch (err) {
   console.warn('Showing the still image:', err.message);
